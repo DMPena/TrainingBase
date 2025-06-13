@@ -1,0 +1,3 @@
+[submodule "Packages/vr-training-core"]
+	path = Packages/vr-training-core
+	url = https://github.com/DMPena/vr-training-core.git
