@@ -311,6 +311,12 @@
       },
       "url": "https://packages.unity.com"
     },
+    "vr-training-core": {
+      "version": "file:vr-training-core",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,
