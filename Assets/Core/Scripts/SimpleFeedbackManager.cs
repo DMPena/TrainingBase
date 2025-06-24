@@ -1,28 +1,77 @@
 using UnityEngine;
+using UnityEngine.UI;
 using VRTraining.Core.Interfaces;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using System.Collections;
+using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
+using TMPro;
+
+
 
 public class SimpleFeedbackManager : MonoBehaviour, IFeedback
 {
+    [Header("UI Feedback")]
+    [SerializeField] private TextMeshProUGUI feedbackText;
+
+    [Header("Audio Feedback")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip successClip;
+    [SerializeField] private AudioClip errorClip;
+    [SerializeField] private AudioClip hintClip;
+
+    [Header("Haptic Feedback")]
+    [SerializeField] private HapticImpulsePlayer impulsePlayer;
+    //To do - target interactive controller left or right or both
+    [SerializeField] private float amplitude = 1.0f;
+    [SerializeField] private float duration = 0.3f;
+
     public void ShowHint(string hint)
     {
+
+        if (impulsePlayer) TriggerHaptic(0.2f, 0.1f); // Light haptic
         Debug.Log($"[HINT] {hint}");
-        // TODO: Show UI text popup, play audio, etc.
+        if (feedbackText) feedbackText.text = hint;
+        if (audioSource && hintClip) audioSource.PlayOneShot(hintClip);
     }
 
     public void ShowSuccessFeedback(string message)
     {
+        if (impulsePlayer) TriggerHaptic(0.5f, 0.2f); // Softer haptic
+
+        if (feedbackText)
+        {
+            feedbackText.text = message;
+            feedbackText.color = Color.green;
+            StartCoroutine(FadeOutText());
+        }
+            if (audioSource && successClip) audioSource.PlayOneShot(successClip);
         Debug.Log($"[SUCCESS] {message}");
-        // TODO: Green glow, sound, etc.
     }
+
+    IEnumerator FadeOutText()
+{
+    yield return new WaitForSeconds(2f);
+    if (feedbackText) feedbackText.text = "";
+}
 
     public void ShowErrorFeedback(string message)
     {
+        if (impulsePlayer) TriggerHaptic(0.7f, 0.3f); // Intense haptic
+        if (feedbackText) feedbackText.text = message;
+        if (audioSource && errorClip) audioSource.PlayOneShot(errorClip);
         Debug.LogError($"[ERROR] {message}");
-        // TODO: Red flash, buzzer sound, etc.
     }
 
     public void ClearFeedback()
     {
-        throw new System.NotImplementedException();
+        if (feedbackText) feedbackText.text = "";
+        audioSource.Stop();
+    }
+
+    void TriggerHaptic(float amplitude, float duration)
+    {
+        if (impulsePlayer != null)
+            impulsePlayer.SendHapticImpulse(amplitude, duration);
     }
 }

@@ -15,9 +15,9 @@ public class T4_DisposeWater : MonoBehaviour, ITask
 
     // public void StartTask() => StartCoroutine();
 
-    public void CompleteTask() { IsCompleted = true; Debug.Log("Spill assessed."); }
+    public void CompleteTask() { IsCompleted = true; Debug.Log("Water disposed"); }
     public void ResetTask() => IsCompleted = false;
-    public string GetHint() => "Look directly at the spill.";
+    public string GetHint() => "Dispose the water";
 
     public void FailTask()
     {

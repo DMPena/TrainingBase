@@ -14,6 +14,10 @@ public class T2_PlaceCautionSign : MonoBehaviour, ITask
     public void StartTask()
     {
         Debug.Log($"[SimpleTask] {TaskName} started");
+        //Show message to grab the Caution Sign
+        //Bind grabbing the Caution Sign
+        // on grabbing Sign show where to place it.
+        // On sign placed in correct place, complete the task
         // Simulate auto-completion
         CompleteTask();
     }

@@ -13,13 +13,24 @@ public class T1_AssessSpill : MonoBehaviour, ITask
 
     public bool IsOptional => false;
 
-    public void StartTask() => StartCoroutine(CheckLineOfSight());
+    [SerializeField] private SimpleFeedbackManager feedbackManager;
+
+    public void StartTask()
+    {
+        StartCoroutine(CheckLineOfSight());
+        if (feedbackManager != null)
+            feedbackManager.ShowHint(GetHint());
+    }
 
     IEnumerator CheckLineOfSight()
     {
         while (!IsCompleted)
         {
-            if (PlayerLookingAt(transform.position)) CompleteTask();
+            if (PlayerLookingAt(transform.position))
+            {
+                CompleteTask();
+                yield break;
+            }
             yield return null;
         }
     }
@@ -31,12 +42,22 @@ public class T1_AssessSpill : MonoBehaviour, ITask
         return Vector3.Dot(dir, toTarget) > 0.9f;
     }
 
-    public void CompleteTask() { IsCompleted = true; Debug.Log("Spill assessed."); }
+    public void CompleteTask()
+    {
+        IsCompleted = true;
+        Debug.Log("Spill assessed.");
+        if (feedbackManager != null)
+        {
+            feedbackManager.ShowSuccessFeedback("Spill assessed successfully!");
+        }
+
+    }
     public void ResetTask() => IsCompleted = false;
     public string GetHint() => "Look directly at the spill.";
 
     public void FailTask()
     {
-        throw new System.NotImplementedException();
+         if (feedbackManager != null)
+            feedbackManager.ShowErrorFeedback("You failed to assess the spill.");
     }
 }

@@ -15,9 +15,9 @@ public class T3_MopSpill : MonoBehaviour, ITask
 
     // public void StartTask() => StartCoroutine();
 
-    public void CompleteTask() { IsCompleted = true; Debug.Log("Spill assessed."); }
+    public void CompleteTask() { IsCompleted = true; Debug.Log("Mop the spill completed"); }
     public void ResetTask() => IsCompleted = false;
-    public string GetHint() => "Look directly at the spill.";
+    public string GetHint() => "Mop the spill";
 
     public void FailTask()
     {
