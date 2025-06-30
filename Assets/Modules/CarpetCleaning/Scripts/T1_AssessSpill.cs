@@ -1,32 +1,29 @@
 using System.Collections;
-using System.Numerics;
 using UnityEngine;
 using VRTraining.Core.Interfaces;
-using Vector3 = UnityEngine.Vector3;
 
-public class T1_AssessSpill : MonoBehaviour, ITask
+public class T1_AssessSpill : AbstractTask
 {
-    public string TaskID => "spill_assess";
-    public string TaskName => "Assess Spill";
-    public string Description => "Approach and look at the spill.";
-    public bool IsCompleted { get; private set; }
-
-    public bool IsOptional => false;
+    public override string TaskID => "spill_assess";
+    public override string TaskName => "Assess Spill";
+    public override string Description => "Approach and look at the spill.";
+    public override bool IsOptional => false;
 
     [SerializeField] private SimpleFeedbackManager feedbackManager;
+    [SerializeField] public GameObject spillArea;
 
-    public void StartTask()
+    public override void StartTask()
     {
         StartCoroutine(CheckLineOfSight());
         if (feedbackManager != null)
-            feedbackManager.ShowHint(GetHint());
+            feedbackManager.ShowHint(Description);
     }
 
     IEnumerator CheckLineOfSight()
     {
         while (!IsCompleted)
         {
-            if (PlayerLookingAt(transform.position))
+            if (PlayerLookingAt(spillArea.transform.position))
             {
                 CompleteTask();
                 yield break;
@@ -42,22 +39,25 @@ public class T1_AssessSpill : MonoBehaviour, ITask
         return Vector3.Dot(dir, toTarget) > 0.9f;
     }
 
-    public void CompleteTask()
+    public override void CompleteTask()
     {
-        IsCompleted = true;
-        Debug.Log("Spill assessed.");
+        if (IsCompleted) return;
         if (feedbackManager != null)
-        {
             feedbackManager.ShowSuccessFeedback("Spill assessed successfully!");
-        }
-
+        base.CompleteTask();
     }
-    public void ResetTask() => IsCompleted = false;
-    public string GetHint() => "Look directly at the spill.";
 
-    public void FailTask()
+    public override void ResetTask()
     {
-         if (feedbackManager != null)
+        base.ResetTask();
+    }
+
+    public override string GetHint() => "Look directly at the spill.";
+
+    public override void FailTask()
+    {
+        if (feedbackManager != null)
             feedbackManager.ShowErrorFeedback("You failed to assess the spill.");
+        base.FailTask();
     }
 }

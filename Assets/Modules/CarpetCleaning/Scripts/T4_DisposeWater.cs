@@ -1,31 +1,37 @@
-using System.Collections;
-using System.Numerics;
 using UnityEngine;
 using VRTraining.Core.Interfaces;
-using Vector3 = UnityEngine.Vector3;
 
-public class T4_DisposeWater : MonoBehaviour, ITask
+public class T4_DisposeWater : AbstractTask
 {
-    public string TaskID => "T4_DisposeWater";
-    public string TaskName => "DisposeWater";
-    public string Description => "Dispose the water.";
-    public bool IsCompleted { get; private set; }
+    public override string TaskID => "T4_DisposeWater";
+    public override string TaskName => "DisposeWater";
+    public override string Description => "Dispose the water.";
+    public override bool IsOptional => false;
 
-    public bool IsOptional => false;
-
-    // public void StartTask() => StartCoroutine();
-
-    public void CompleteTask() { IsCompleted = true; Debug.Log("Water disposed"); }
-    public void ResetTask() => IsCompleted = false;
-    public string GetHint() => "Dispose the water";
-
-    public void FailTask()
+    public override void StartTask()
     {
-        throw new System.NotImplementedException();
+        Debug.Log($"[Task] {TaskName} started");
+        // TODO: Implement dispose water logic here
+        // Simulate auto-completion for now
+        CompleteTask();
     }
 
-    public void StartTask()
+    public override void CompleteTask()
     {
-        throw new System.NotImplementedException();
+        if (IsCompleted) return;
+        base.CompleteTask();
+    }
+
+    public override void ResetTask()
+    {
+        base.ResetTask();
+    }
+
+    public override string GetHint() => "Dispose the water";
+
+    public override void FailTask()
+    {
+        Debug.LogWarning($"[Task] {TaskName} failed.");
+        base.FailTask();
     }
 }

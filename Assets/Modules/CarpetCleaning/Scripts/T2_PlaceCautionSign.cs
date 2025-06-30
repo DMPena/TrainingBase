@@ -1,43 +1,39 @@
 using UnityEngine;
 using VRTraining.Core.Interfaces;
 
-public class T2_PlaceCautionSign : MonoBehaviour, ITask
+public class T2_PlaceCautionSign : AbstractTask
 {
-    public string TaskID => "T2_PlaceCautionSign";
-    public string TaskName => "PlaceCautionSign";
-    public bool IsCompleted { get; private set; }
+    public override string TaskID => "T2_PlaceCautionSign";
+    public override string TaskName => "PlaceCautionSign";
+    public override string Description => "Place Caution Sign";
+    public override bool IsOptional => false;
 
-    public string Description => "Place Caution Sign";
-
-    public bool IsOptional => false;
-
-    public void StartTask()
+    public override void StartTask()
     {
-        Debug.Log($"[SimpleTask] {TaskName} started");
-        //Show message to grab the Caution Sign
-        //Bind grabbing the Caution Sign
-        // on grabbing Sign show where to place it.
+        Debug.Log($"[Task] {TaskName} started");
+        // Show message to grab the Caution Sign
+        // Bind grabbing the Caution Sign
+        // On grabbing Sign show where to place it.
         // On sign placed in correct place, complete the task
         // Simulate auto-completion
         CompleteTask();
     }
 
-    public void CompleteTask()
+    public override void CompleteTask()
     {
-        IsCompleted = true;
-        Debug.Log($"[SimpleTask] {TaskName} completed!");
+        if (IsCompleted) return;
+        base.CompleteTask();
     }
 
-    public void ResetTask()
+    public override void ResetTask()
     {
-        IsCompleted = false;
-        Debug.Log($"[SimpleTask] {TaskName} reset.");
+        base.ResetTask();
     }
 
-    public string GetHint() => "Try looking at the object directly.";
+    public override string GetHint() => "Try looking at the object directly.";
 
-    public void FailTask()
+    public override void FailTask()
     {
-        throw new System.NotImplementedException();
+        Debug.LogWarning($"[Task] {TaskName} failed.");
     }
 }

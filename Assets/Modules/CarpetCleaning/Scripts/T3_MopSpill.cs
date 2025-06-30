@@ -1,31 +1,37 @@
-using System.Collections;
-using System.Numerics;
 using UnityEngine;
 using VRTraining.Core.Interfaces;
-using Vector3 = UnityEngine.Vector3;
 
-public class T3_MopSpill : MonoBehaviour, ITask
+public class T3_MopSpill : AbstractTask
 {
-    public string TaskID => "T3_MopSpill";
-    public string TaskName => "MopSpill";
-    public string Description => "Mop the spill";
-    public bool IsCompleted { get; private set; }
+    public override string TaskID => "T3_MopSpill";
+    public override string TaskName => "MopSpill";
+    public override string Description => "Mop the spill";
+    public override bool IsOptional => false;
 
-    public bool IsOptional => false;
-
-    // public void StartTask() => StartCoroutine();
-
-    public void CompleteTask() { IsCompleted = true; Debug.Log("Mop the spill completed"); }
-    public void ResetTask() => IsCompleted = false;
-    public string GetHint() => "Mop the spill";
-
-    public void FailTask()
+    public override void StartTask()
     {
-        throw new System.NotImplementedException();
+        Debug.Log($"[Task] {TaskName} started");
+        // TODO: Implement mop logic here
+        // Simulate auto-completion for now
+        CompleteTask();
     }
 
-    public void StartTask()
+    public override void CompleteTask()
     {
-        throw new System.NotImplementedException();
+        if (IsCompleted) return;
+        base.CompleteTask();
+    }
+
+    public override void ResetTask()
+    {
+        base.ResetTask();
+    }
+
+    public override string GetHint() => "Mop the spill";
+
+    public override void FailTask()
+    {
+        Debug.LogWarning($"[Task] {TaskName} failed.");
+        base.FailTask();
     }
 }

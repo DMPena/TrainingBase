@@ -13,6 +13,7 @@ public class SimpleFeedbackManager : MonoBehaviour, IFeedback
 {
     [Header("UI Feedback")]
     [SerializeField] private TextMeshProUGUI feedbackText;
+    [SerializeField] private GameObject uiPanel;
 
     [Header("Audio Feedback")]
     [SerializeField] private AudioSource audioSource;
@@ -23,14 +24,15 @@ public class SimpleFeedbackManager : MonoBehaviour, IFeedback
     [Header("Haptic Feedback")]
     [SerializeField] private HapticImpulsePlayer impulsePlayer;
     //To do - target interactive controller left or right or both
-    [SerializeField] private float amplitude = 1.0f;
-    [SerializeField] private float duration = 0.3f;
+    // [SerializeField] private float amplitude = 1.0f;
+    // [SerializeField] private float duration = 0.3f;
 
     public void ShowHint(string hint)
     {
 
         if (impulsePlayer) TriggerHaptic(0.2f, 0.1f); // Light haptic
         Debug.Log($"[HINT] {hint}");
+        if (uiPanel) uiPanel.SetActive(true);
         if (feedbackText) feedbackText.text = hint;
         if (audioSource && hintClip) audioSource.PlayOneShot(hintClip);
     }
@@ -38,7 +40,7 @@ public class SimpleFeedbackManager : MonoBehaviour, IFeedback
     public void ShowSuccessFeedback(string message)
     {
         if (impulsePlayer) TriggerHaptic(0.5f, 0.2f); // Softer haptic
-
+        if(uiPanel) uiPanel.SetActive(true);
         if (feedbackText)
         {
             feedbackText.text = message;
@@ -50,10 +52,11 @@ public class SimpleFeedbackManager : MonoBehaviour, IFeedback
     }
 
     IEnumerator FadeOutText()
-{
-    yield return new WaitForSeconds(2f);
-    if (feedbackText) feedbackText.text = "";
-}
+    {
+        yield return new WaitForSeconds(2f);
+        if (feedbackText) feedbackText.text = "";
+        if(uiPanel) uiPanel.SetActive(false);
+    }
 
     public void ShowErrorFeedback(string message)
     {
