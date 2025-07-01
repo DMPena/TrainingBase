@@ -29,4 +29,29 @@ public abstract class AbstractTask : MonoBehaviour, ITask
     {
         Debug.LogWarning($"[Task] {TaskName} failed.");
     }
+
+    protected Highlightable highlightTarget;
+
+    protected virtual void SetHighlightTarget(GameObject target)
+    {
+        highlightTarget = target ? target.GetComponent<Highlightable>() : null;
+    }
+
+    protected void SetHighlight(bool value, bool useOutlineOnly)
+    {
+        if (highlightTarget != null)
+            highlightTarget.Highlight(value);
+            highlightTarget.SetUseOutlineOnly(useOutlineOnly);
+            
+    }
+    [SerializeField] protected MonoBehaviour modeProviderSource;
+    protected ITrainingModeProvider modeProvider;
+
+    protected virtual void Awake()
+    {
+        if (modeProviderSource != null)
+            modeProvider = modeProviderSource as ITrainingModeProvider;
+    }
+
+    protected bool IsTrainingMode => modeProvider != null && modeProvider.CurrentMode == ModuleType.Training;
 }

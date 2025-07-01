@@ -206,6 +206,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: XR Interaction Simulator
       objectReference: {fileID: 0}
+    - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.19
@@ -912,6 +916,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   feedbackManager: {fileID: 1901903721}
   spillArea: {fileID: 1326058501}
+  lookDistance: 3
+  lookRadius: 0.1
 --- !u!1 &1068122910
 GameObject:
   m_ObjectHideFlags: 0
@@ -1546,6 +1552,7 @@ GameObject:
   - component: {fileID: 1326058505}
   - component: {fileID: 1326058504}
   - component: {fileID: 1326058503}
+  - component: {fileID: 1326058506}
   m_Layer: 0
   m_Name: plane
   m_TagString: Untagged
@@ -1643,6 +1650,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1326058501}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1326058506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1326058501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a22c787ece9074f9c99174cd0b4eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  highlightMaterial: {fileID: 2100000, guid: 4c57c7759edefeb4e838d09789915535, type: 2}
+  outlineMaterial: {fileID: 2100000, guid: 4c57c7759edefeb4e838d09789915535, type: 2}
+  useOutlineOnly: 0
+  pulseHighlight: 1
+  pulseSpeed: 2
+  pulseColor: {r: 0.9433962, g: 0.8699981, b: 0.022249907, a: 1}
 --- !u!1 &1351791516
 GameObject:
   m_ObjectHideFlags: 0

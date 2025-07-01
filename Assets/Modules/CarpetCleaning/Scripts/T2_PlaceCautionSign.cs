@@ -5,7 +5,7 @@ public class T2_PlaceCautionSign : AbstractTask
 {
     public override string TaskID => "T2_PlaceCautionSign";
     public override string TaskName => "PlaceCautionSign";
-    public override string Description => "Place Caution Sign";
+    public override string Description => "Find and grab the Caution Sign.";
     public override bool IsOptional => false;
 
     public override void StartTask()

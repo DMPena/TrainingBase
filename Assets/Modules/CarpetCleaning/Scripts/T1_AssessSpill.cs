@@ -11,19 +11,48 @@ public class T1_AssessSpill : AbstractTask
 
     [SerializeField] private SimpleFeedbackManager feedbackManager;
     [SerializeField] public GameObject spillArea;
+    [SerializeField] private float lookDistance = 5f;      // How far to check
+    [SerializeField] private float lookRadius = 0.3f;      // How wide the "vision cone" is
+
+    private bool wasHighlighted = false;
 
     public override void StartTask()
     {
+        SetHighlightTarget(spillArea);
+        if (IsTrainingMode)
+            SetHighlight(true, false);
         StartCoroutine(CheckLineOfSight());
         if (feedbackManager != null)
-            feedbackManager.ShowHint(Description);
+            feedbackManager.ShowHint(Description);   
     }
 
     IEnumerator CheckLineOfSight()
     {
         while (!IsCompleted)
         {
-            if (PlayerLookingAt(spillArea.transform.position))
+            bool isLooking = PlayerLookingAt(spillArea.transform.position);
+
+            // Only highlight while waiting and in training mode
+            if (IsTrainingMode)
+            {
+                if (isLooking && !wasHighlighted)
+                {
+                    SetHighlight(true, false);
+                    wasHighlighted = true;
+                }
+                else if (!isLooking && wasHighlighted)
+                {
+                    SetHighlight(false, false);
+                    wasHighlighted = false;
+                }
+            }
+            else if (wasHighlighted)
+            {
+                SetHighlight(false, false);
+                wasHighlighted = false;
+            }
+
+            if (isLooking)
             {
                 CompleteTask();
                 yield break;
@@ -33,14 +62,58 @@ public class T1_AssessSpill : AbstractTask
     }
 
     bool PlayerLookingAt(Vector3 target)
+    {        
+    // var dir = Camera.main.transform.forward;
+    //     var toTarget = (target - Camera.main.transform.position).normalized;
+    //     return Vector3.Dot(dir, toTarget) > 0.9f;
+        var cam = Camera.main;
+        if (cam == null) return false;
+
+        Vector3 origin = cam.transform.position;
+        Vector3 direction = cam.transform.forward;
+        float maxDistance = lookDistance;
+
+        // Visualize the spherecast in the Scene view
+        Debug.DrawRay(origin, direction * maxDistance, Color.yellow);
+
+        // Draw circles at the start and end of the cast to represent the sphere radius
+        Vector3 end = origin + direction * maxDistance;
+        DrawCircle(origin, direction, lookRadius, Color.limeGreen);
+        DrawCircle(end, direction, lookRadius, Color.limeGreen);
+
+        RaycastHit hit;
+        if (Physics.SphereCast(origin, lookRadius, direction, out hit, maxDistance))
+        {
+            if (hit.collider != null && hit.collider.gameObject == spillArea)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Helper method to draw a circle in the Scene view
+    void DrawCircle(Vector3 center, Vector3 normal, float radius, Color color, int segments = 20)
     {
-        var dir = Camera.main.transform.forward;
-        var toTarget = (target - Camera.main.transform.position).normalized;
-        return Vector3.Dot(dir, toTarget) > 0.9f;
+        Vector3 up = Vector3.Slerp(normal, -normal, 0.5f).normalized;
+        Vector3 forward = Vector3.Cross(normal, up).normalized * radius;
+        Vector3 right = Vector3.Cross(normal, forward).normalized * radius;
+
+        float angleStep = 360f / segments;
+        Vector3 prevPoint = center + forward;
+        for (int i = 1; i <= segments; i++)
+        {
+            float angle = angleStep * i;
+            Quaternion rot = Quaternion.AngleAxis(angle, normal);
+            Vector3 nextPoint = center + rot * forward;
+            Debug.DrawLine(prevPoint, nextPoint, color);
+            prevPoint = nextPoint;
+        }
     }
 
     public override void CompleteTask()
     {
+        SetHighlight(false, false);
         if (IsCompleted) return;
         if (feedbackManager != null)
             feedbackManager.ShowSuccessFeedback("Spill assessed successfully!");
@@ -56,6 +129,7 @@ public class T1_AssessSpill : AbstractTask
 
     public override void FailTask()
     {
+        SetHighlight(false, false);
         if (feedbackManager != null)
             feedbackManager.ShowErrorFeedback("You failed to assess the spill.");
         base.FailTask();
