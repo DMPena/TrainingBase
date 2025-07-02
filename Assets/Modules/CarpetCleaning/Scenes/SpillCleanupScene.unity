@@ -208,7 +208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8135023674665499069, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8518324294302271954, guid: 58d0a4ac86f2348deb02f3880c71378e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -299,6 +299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 589a3881a26b1f34eb5e2859bfc9d1bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  modeProviderSource: {fileID: 0}
 --- !u!1 &674701421
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,6 +915,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 991353592bc546e47bbb745f3276d577, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  modeProviderSource: {fileID: 0}
   feedbackManager: {fileID: 1901903721}
   spillArea: {fileID: 1326058501}
   lookDistance: 3
@@ -1665,7 +1667,6 @@ MonoBehaviour:
   highlightMaterial: {fileID: 2100000, guid: 4c57c7759edefeb4e838d09789915535, type: 2}
   outlineMaterial: {fileID: 2100000, guid: 4c57c7759edefeb4e838d09789915535, type: 2}
   useOutlineOnly: 0
-  pulseHighlight: 1
   pulseSpeed: 2
   pulseColor: {r: 0.9433962, g: 0.8699981, b: 0.022249907, a: 1}
 --- !u!1 &1351791516
@@ -1832,6 +1833,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f29983e09e0c8b41aaff2417fdf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  modeProviderSource: {fileID: 0}
 --- !u!1 &1850892930
 GameObject:
   m_ObjectHideFlags: 0
@@ -2152,6 +2154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0da636819adb91a40be6d377b7ec028c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  modeProviderSource: {fileID: 0}
 --- !u!224 &87134765269956088
 RectTransform:
   m_ObjectHideFlags: 0

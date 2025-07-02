@@ -19,8 +19,6 @@ public class T1_AssessSpill : AbstractTask
     public override void StartTask()
     {
         SetHighlightTarget(spillArea);
-        if (IsTrainingMode)
-            SetHighlight(true, false);
         StartCoroutine(CheckLineOfSight());
         if (feedbackManager != null)
             feedbackManager.ShowHint(Description);   
@@ -28,22 +26,32 @@ public class T1_AssessSpill : AbstractTask
 
     IEnumerator CheckLineOfSight()
     {
+        Debug.Log("TRAINING MODE:" + IsTrainingMode);
+        // Start highlight immediately if in training mode
+        if (IsTrainingMode)
+        {
+            Debug.Log("start highlight");
+            SetHighlight(true, false);
+            wasHighlighted = true;
+        }
+
         while (!IsCompleted)
         {
             bool isLooking = PlayerLookingAt(spillArea.transform.position);
 
-            // Only highlight while waiting and in training mode
             if (IsTrainingMode)
             {
-                if (isLooking && !wasHighlighted)
-                {
-                    SetHighlight(true, false);
-                    wasHighlighted = true;
-                }
-                else if (!isLooking && wasHighlighted)
+                // Turn off highlight when player looks at the spill
+                if (isLooking && wasHighlighted)
                 {
                     SetHighlight(false, false);
                     wasHighlighted = false;
+                }
+                // Turn highlight back on if player looks away before completing
+                else if (!isLooking && !wasHighlighted)
+                {
+                    SetHighlight(true, false);
+                    wasHighlighted = true;
                 }
             }
             else if (wasHighlighted)
