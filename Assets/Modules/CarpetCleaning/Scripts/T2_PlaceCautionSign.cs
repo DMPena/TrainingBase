@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 using VRTraining.Core.Interfaces;
+
 
 public class T2_PlaceCautionSign : AbstractTask
 {
@@ -8,14 +10,47 @@ public class T2_PlaceCautionSign : AbstractTask
     public override string Description => "Find and grab the Caution Sign.";
     public override bool IsOptional => false;
 
+    [SerializeField]
+    private SimpleFeedbackManager feedbackManager;
+
+    [SerializeField]
+    public GameObject cautionSign;
+
+    private Vector3 locationCorrectPlacement;
+
     public override void StartTask()
     {
         Debug.Log($"[Task] {TaskName} started");
-        // Show message to grab the Caution Sign
-        // Bind grabbing the Caution Sign
-        // On grabbing Sign show where to place it.
-        // On sign placed in correct place, complete the task
-        // Simulate auto-completion
+        SetHighlightTarget(cautionSign);
+        if (IsTrainingMode) SetHighlight(true, false);
+        feedbackManager?.ShowHint("Grab the caution sign.");
+
+        // Subscribe to grab event
+        var grab = cautionSign.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+        if (grab != null)
+        {
+            grab.selectEntered.AddListener(OnSignGrabbed);
+        }
+        else
+        {
+            Debug.Log("grab is null");
+        }
+    }
+
+    private void OnSignGrabbed(SelectEnterEventArgs args)
+    {
+        SetHighlight(false, false);
+        feedbackManager?.ShowHint("Place the sign in the marked area.");
+        // Highlight placement area if in training mode
+        // Optionally, unsubscribe here if you only want to handle the first grab
+        var grab = cautionSign.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+        if (grab != null)
+            grab.selectEntered.RemoveListener(OnSignGrabbed);
+    }
+
+    public void OnSignPlaced()
+    {
+        SetHighlight(false, false);
         CompleteTask();
     }
 

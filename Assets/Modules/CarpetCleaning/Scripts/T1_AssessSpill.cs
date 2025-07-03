@@ -71,9 +71,6 @@ public class T1_AssessSpill : AbstractTask
 
     bool PlayerLookingAt(Vector3 target)
     {        
-    // var dir = Camera.main.transform.forward;
-    //     var toTarget = (target - Camera.main.transform.position).normalized;
-    //     return Vector3.Dot(dir, toTarget) > 0.9f;
         var cam = Camera.main;
         if (cam == null) return false;
 
@@ -124,7 +121,21 @@ public class T1_AssessSpill : AbstractTask
         SetHighlight(false, false);
         if (IsCompleted) return;
         if (feedbackManager != null)
-            feedbackManager.ShowSuccessFeedback("Spill assessed successfully!");
+        {
+            StartCoroutine(CompleteAfterFeedback());
+        }
+        else
+        {
+            base.CompleteTask();
+        }
+    }
+
+    private IEnumerator CompleteAfterFeedback()
+    {
+        // Show feedback and wait for it to finish
+        Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Spill assessed successfully!", 3f);
+        if (feedbackRoutine != null)
+            yield return feedbackRoutine;
         base.CompleteTask();
     }
 
@@ -139,7 +150,20 @@ public class T1_AssessSpill : AbstractTask
     {
         SetHighlight(false, false);
         if (feedbackManager != null)
-            feedbackManager.ShowErrorFeedback("You failed to assess the spill.");
+        {
+            StartCoroutine(FailAfterFeedback());
+        }
+        else
+        {
+            base.FailTask();
+        }
+    }
+
+    private IEnumerator FailAfterFeedback()
+    {
+        Coroutine feedbackRoutine = feedbackManager.ShowErrorFeedback("You failed to assess the spill.", 3f);
+        if (feedbackRoutine != null)
+            yield return feedbackRoutine;
         base.FailTask();
     }
 }
