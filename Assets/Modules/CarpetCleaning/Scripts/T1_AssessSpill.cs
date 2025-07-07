@@ -16,6 +16,13 @@ public class T1_AssessSpill : AbstractTask
 
     private bool wasHighlighted = false;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        successMessage = "Spill assessed successfully!";
+        failMessage = "You failed to assess the spill.";
+    }
+
     public override void StartTask()
     {
         SetHighlightTarget(spillArea);
@@ -121,23 +128,19 @@ public class T1_AssessSpill : AbstractTask
         SetHighlight(false, false);
         if (IsCompleted) return;
         if (feedbackManager != null)
-        {
-            StartCoroutine(CompleteAfterFeedback());
-        }
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
         else
-        {
             base.CompleteTask();
-        }
     }
 
-    private IEnumerator CompleteAfterFeedback()
-    {
-        // Show feedback and wait for it to finish
-        Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Spill assessed successfully!", 3f);
-        if (feedbackRoutine != null)
-            yield return feedbackRoutine;
-        base.CompleteTask();
-    }
+    // private IEnumerator CompleteAfterFeedback()
+    // {
+    //     // Show feedback and wait for it to finish
+    //     Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Spill assessed successfully!", 3f);
+    //     if (feedbackRoutine != null)
+    //         yield return feedbackRoutine;
+    //     base.CompleteTask();
+    // }
 
     public override void ResetTask()
     {
@@ -150,20 +153,16 @@ public class T1_AssessSpill : AbstractTask
     {
         SetHighlight(false, false);
         if (feedbackManager != null)
-        {
-            StartCoroutine(FailAfterFeedback());
-        }
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, failMessage, 3f, false));
         else
-        {
             base.FailTask();
-        }
     }
 
-    private IEnumerator FailAfterFeedback()
-    {
-        Coroutine feedbackRoutine = feedbackManager.ShowErrorFeedback("You failed to assess the spill.", 3f);
-        if (feedbackRoutine != null)
-            yield return feedbackRoutine;
-        base.FailTask();
-    }
+    // private IEnumerator FailAfterFeedback()
+    // {
+    //     Coroutine feedbackRoutine = feedbackManager.ShowErrorFeedback("You failed to assess the spill.", 3f);
+    //     if (feedbackRoutine != null)
+    //         yield return feedbackRoutine;
+    //     base.FailTask();
+    // }
 }

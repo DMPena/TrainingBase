@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using UnityEngine.XR.Interaction.Toolkit;
 using VRTraining.Core.Interfaces;
 
@@ -17,7 +18,12 @@ public class T2_PlaceCautionSign : AbstractTask
     public GameObject cautionSign;
 
     private Vector3 locationCorrectPlacement;
-
+    protected override void Awake()
+    {
+        base.Awake();
+        successMessage = "Sign placed successfully!";
+        failMessage = "You failed to placed the Sign. Try Again.";
+    }
     public override void StartTask()
     {
         Debug.Log($"[Task] {TaskName} started");
@@ -54,10 +60,26 @@ public class T2_PlaceCautionSign : AbstractTask
         CompleteTask();
     }
 
+     private IEnumerator CompleteAfterFeedback()
+    {
+        // Show feedback and wait for it to finish
+        Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Sign placed successfully!", 3f);
+        if (feedbackRoutine != null)
+            yield return feedbackRoutine;
+        base.CompleteTask();
+    }
+
+
     public override void CompleteTask()
     {
         if (IsCompleted) return;
-        base.CompleteTask();
+        if (feedbackManager != null)
+        {
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
+        }
+        else
+        {base.CompleteTask();}
+
     }
 
     public override void ResetTask()
@@ -67,8 +89,12 @@ public class T2_PlaceCautionSign : AbstractTask
 
     public override string GetHint() => "Try looking at the object directly.";
 
-    public override void FailTask()
+   public override void FailTask()
     {
-        Debug.LogWarning($"[Task] {TaskName} failed.");
+        SetHighlight(false, false);
+        if (feedbackManager != null)
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, failMessage, 3f, false));
+        else
+            base.FailTask();
     }
 }
