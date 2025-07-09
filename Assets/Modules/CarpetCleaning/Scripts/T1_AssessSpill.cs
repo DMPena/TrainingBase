@@ -133,14 +133,6 @@ public class T1_AssessSpill : AbstractTask
             base.CompleteTask();
     }
 
-    // private IEnumerator CompleteAfterFeedback()
-    // {
-    //     // Show feedback and wait for it to finish
-    //     Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Spill assessed successfully!", 3f);
-    //     if (feedbackRoutine != null)
-    //         yield return feedbackRoutine;
-    //     base.CompleteTask();
-    // }
 
     public override void ResetTask()
     {
@@ -158,11 +150,4 @@ public class T1_AssessSpill : AbstractTask
             base.FailTask();
     }
 
-    // private IEnumerator FailAfterFeedback()
-    // {
-    //     Coroutine feedbackRoutine = feedbackManager.ShowErrorFeedback("You failed to assess the spill.", 3f);
-    //     if (feedbackRoutine != null)
-    //         yield return feedbackRoutine;
-    //     base.FailTask();
-    // }
 }
