@@ -16,8 +16,14 @@ public class T2_PlaceCautionSign : AbstractTask
 
     [SerializeField]
     public GameObject cautionSign;
+    
 
+    [SerializeField]
     private Vector3 locationCorrectPlacement;
+
+    [SerializeField] private GameObject placementTarget; // Assign visual cue or spill area
+    [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
+
     protected override void Awake()
     {
         base.Awake();
@@ -31,11 +37,13 @@ public class T2_PlaceCautionSign : AbstractTask
         if (IsTrainingMode) SetHighlight(true, false);
         feedbackManager?.ShowHint("Grab the caution sign.");
 
-        // Subscribe to grab event
-        var grab = cautionSign.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
-        if (grab != null)
+        // Find XRGrabInteractable and enable it if needed
+        grabInteractable = cautionSign.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+        if (grabInteractable != null)
         {
-            grab.selectEntered.AddListener(OnSignGrabbed);
+            if (!grabInteractable.enabled)
+                grabInteractable.enabled = true;
+            grabInteractable.selectEntered.AddListener(OnSignGrabbed);
         }
         else
         {
@@ -47,11 +55,9 @@ public class T2_PlaceCautionSign : AbstractTask
     {
         SetHighlight(false, false);
         feedbackManager?.ShowHint("Place the sign in the marked area.");
-        // Highlight placement area if in training mode
-        // Optionally, unsubscribe here if you only want to handle the first grab
-        var grab = cautionSign.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
-        if (grab != null)
-            grab.selectEntered.RemoveListener(OnSignGrabbed);
+        ShowVisualCue(visualCueTargetTransform, null, 1f);
+        if (grabInteractable != null)
+            grabInteractable.selectEntered.RemoveListener(OnSignGrabbed);
     }
 
     public void OnSignPlaced()
@@ -60,7 +66,7 @@ public class T2_PlaceCautionSign : AbstractTask
         CompleteTask();
     }
 
-     private IEnumerator CompleteAfterFeedback()
+    private IEnumerator CompleteAfterFeedback()
     {
         // Show feedback and wait for it to finish
         Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Sign placed successfully!", 3f);
@@ -75,10 +81,12 @@ public class T2_PlaceCautionSign : AbstractTask
         if (IsCompleted) return;
         if (feedbackManager != null)
         {
-            StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
+            if (grabInteractable != null)
+            grabInteractable.enabled = false;
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true)); 
         }
         else
-        {base.CompleteTask();}
+        { base.CompleteTask(); }
 
     }
 
@@ -89,12 +97,41 @@ public class T2_PlaceCautionSign : AbstractTask
 
     public override string GetHint() => "Try looking at the object directly.";
 
-   public override void FailTask()
+    public override void FailTask()
     {
         SetHighlight(false, false);
         if (feedbackManager != null)
             StartCoroutine(CompleteAfterFeedback(feedbackManager, failMessage, 3f, false));
         else
             base.FailTask();
+    }
+
+    public void OnSignReleased()
+    {
+        Debug.Log("OnSignReleased:");
+        float maxDistance = visualCue != null ? visualCueStartSize : 1f; // fallback
+        Vector3 targetPos = placementTarget != null ? placementTarget.transform.position : visualCueTargetTransform.position;
+        float distance = Vector3.Distance(grabInteractable.transform.position, targetPos);
+
+        if (distance <= maxDistance)
+        {
+            Debug.Log("allowed distance placed:");
+            HideVisualCue();
+            CompleteTask();
+        }
+        else
+        {
+            Debug.LogWarning("NOT allowed distance placed:");
+            HideVisualCue();
+            if (IsTrainingMode)
+            {
+                feedbackManager?.ShowHint("Try again: Place the sign closer to the marked area.");
+                // Optionally, reset sign position here
+            }
+            else
+            {
+                FailTask();
+            }
+        }
     }
 }
