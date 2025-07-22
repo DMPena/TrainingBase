@@ -367,6 +367,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4489498476642571814, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
   m_PrefabInstance: {fileID: 1625179786}
   m_PrefabAsset: {fileID: 0}
+--- !u!65 &569680856 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 7040169659987932968, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+  m_PrefabInstance: {fileID: 1625179786}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &613919980
 GameObject:
   m_ObjectHideFlags: 0
@@ -1302,12 +1307,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
+      propertyPath: InitialModule.size3D
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: CollisionModule.enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 15
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
@@ -1963,6 +1972,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
       propertyPath: m_MovementType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SmoothPosition
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SmoothRotation
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
@@ -1975,6 +1992,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.size
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
@@ -1982,7 +2003,15 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 651585328}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 651585328}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
@@ -1990,15 +2019,31 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnSignPlaced
+      value: OnSignReleased
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnSignReleased
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: T2_PlaceCautionSign, TrainingBase
       objectReference: {fileID: 0}
     - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: T2_PlaceCautionSign, TrainingBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646558784621420494, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
+      propertyPath: m_SelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4718710191739240977, guid: 76100090ca0914f4c91e192098db61cc, type: 3}
@@ -4199,17 +4244,41 @@ MonoBehaviour:
   m_StartingTargetFilter: {fileID: 0}
   m_HoverEntered:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 651585328}
+        m_TargetAssemblyTypeName: T2_PlaceCautionSign, TrainingBase
+        m_MethodName: SetHoveringCorrectPlaceTrue
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_HoverExited:
-    m_PersistentCalls:
-      m_Calls: []
-  m_SelectEntered:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 651585328}
         m_TargetAssemblyTypeName: T2_PlaceCautionSign, TrainingBase
-        m_MethodName: OnSignReleased
+        m_MethodName: SetHoveringCorrectPlaceFalse
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  m_SelectEntered:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 569680856}
+        m_TargetAssemblyTypeName: UnityEngine.Collider, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

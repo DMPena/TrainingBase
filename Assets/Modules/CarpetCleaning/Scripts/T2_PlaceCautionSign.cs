@@ -16,13 +16,16 @@ public class T2_PlaceCautionSign : AbstractTask
 
     [SerializeField]
     public GameObject cautionSign;
-    
 
     [SerializeField]
     private Vector3 locationCorrectPlacement;
 
+    public bool isHoveringCorrectPlace { get; protected set; }
+
     [SerializeField] private GameObject placementTarget; // Assign visual cue or spill area
     [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
+
+    public override string GetHint() => "Try looking at the object directly.";
 
     protected override void Awake()
     {
@@ -66,54 +69,11 @@ public class T2_PlaceCautionSign : AbstractTask
         CompleteTask();
     }
 
-    private IEnumerator CompleteAfterFeedback()
-    {
-        // Show feedback and wait for it to finish
-        Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Sign placed successfully!", 3f);
-        if (feedbackRoutine != null)
-            yield return feedbackRoutine;
-        base.CompleteTask();
-    }
-
-
-    public override void CompleteTask()
-    {
-        if (IsCompleted) return;
-        if (feedbackManager != null)
-        {
-            if (grabInteractable != null)
-            grabInteractable.enabled = false;
-            StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true)); 
-        }
-        else
-        { base.CompleteTask(); }
-
-    }
-
-    public override void ResetTask()
-    {
-        base.ResetTask();
-    }
-
-    public override string GetHint() => "Try looking at the object directly.";
-
-    public override void FailTask()
-    {
-        SetHighlight(false, false);
-        if (feedbackManager != null)
-            StartCoroutine(CompleteAfterFeedback(feedbackManager, failMessage, 3f, false));
-        else
-            base.FailTask();
-    }
-
     public void OnSignReleased()
     {
         Debug.Log("OnSignReleased:");
-        float maxDistance = visualCue != null ? visualCueStartSize : 1f; // fallback
-        Vector3 targetPos = placementTarget != null ? placementTarget.transform.position : visualCueTargetTransform.position;
-        float distance = Vector3.Distance(grabInteractable.transform.position, targetPos);
 
-        if (distance <= maxDistance)
+        if (isHoveringCorrectPlace)
         {
             Debug.Log("allowed distance placed:");
             HideVisualCue();
@@ -134,4 +94,54 @@ public class T2_PlaceCautionSign : AbstractTask
             }
         }
     }
+
+    public void SetHoveringCorrectPlaceTrue()
+    {
+        isHoveringCorrectPlace = true;
+    }
+
+    public void SetHoveringCorrectPlaceFalse()
+    {
+        isHoveringCorrectPlace = false;
+    }
+
+    public override void CompleteTask()
+    {
+        if (IsCompleted) return;
+        if (feedbackManager != null)
+        {
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
+        }
+        else
+        { base.CompleteTask(); }
+
+    }
+
+    private IEnumerator CompleteAfterFeedback()
+    {
+        // Show feedback and wait for it to finish
+        Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Sign placed successfully!", 3f);
+        if (feedbackRoutine != null)
+            yield return feedbackRoutine;
+        base.CompleteTask();
+
+    }
+
+    public override void ResetTask()
+    {
+        base.ResetTask();
+    }
+
+    
+
+    public override void FailTask()
+    {
+        SetHighlight(false, false);
+        if (feedbackManager != null)
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, failMessage, 3f, false));
+        else
+            base.FailTask();
+    }
+
+
 }
