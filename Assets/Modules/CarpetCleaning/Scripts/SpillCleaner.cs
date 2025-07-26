@@ -28,6 +28,7 @@ public class SpillCleaner : MonoBehaviour
         maskTex.SetPixels32(maskPixels);
         maskTex.Apply();
         spillRenderer.material.SetTexture("_MaskTex", maskTex);
+        // spillRenderer.material.color = new Color(1, 1, 1, 0.5f); for test transparency only
 
         // Get spill plane bounds for radius calculation
         var mf = spillRenderer.GetComponent<MeshFilter>();
@@ -114,50 +115,3 @@ public class SpillCleaner : MonoBehaviour
         }
     }
 }
-
-
-// public void CleanAtWorldPosition(Vector3 worldPos)
-//     {
-//         if (maskTex == null || maskPixels == null)
-//         {
-//             Debug.LogError("SpillCleaner: Mask texture or pixels not initialized!");
-//             return;
-//         }
-//         if (spillRenderer == null)
-//         {
-//             Debug.LogError("SpillCleaner: spillRenderer is not assigned!");
-//             return;
-//         }
-//         // Convert worldPos to mask coordinates
-//         Vector3 local = spillRenderer.transform.InverseTransformPoint(worldPos) + spillSize * 0.5f;
-//         int x = Mathf.RoundToInt(local.x / spillSize.x * maskResolution);
-//         float sizeZ = spillSize.z != 0 ? spillSize.z : 1f; // fallback to 1 to avoid div by zero
-//         int y = Mathf.RoundToInt(local.z / sizeZ * maskResolution);
-
-//         int radiusX = Mathf.Max(1, Mathf.RoundToInt(cleanRadius / spillSize.x * maskResolution));
-//         int radiusY = Mathf.Max(1, Mathf.RoundToInt(cleanRadius / sizeZ * maskResolution));
-
-//         // Store for gizmo drawing
-//         lastCleanWorldPos = worldPos;
-
-//         for (int dx = -radiusX; dx <= radiusX; dx++)
-//         for (int dy = -radiusY; dy <= radiusY; dy++)
-//         {
-//             int px = x + dx;
-//             int py = y + dy;
-//             if (px >= 0 && px < maskResolution && py >= 0 && py < maskResolution)
-//             {
-//                 float dist = Mathf.Sqrt(
-//                     Mathf.Pow(dx / (float)radiusX, 2) +
-//                     Mathf.Pow(dy / (float)radiusY, 2)
-//                 );
-//                 if (dist <= 1f)
-//                     maskPixels[py * maskResolution + px] = new Color32(255,255,255,0); // Clean (transparent)
-//             }
-//         }
-//         maskTex.SetPixels32(maskPixels);
-//         maskTex.Apply();
-//         Debug.Log($"Mask updated at world position {worldPos}");
-//         Debug.Log(maskPixels[0]);
-//         Debug.Log($"CleanAtWorldPosition: x={x}, y={y}, radiusX={radiusX}, radiusY={radiusY}");
-//     }

@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class MopCleaner : MonoBehaviour
 {
+    // Event for when the spill is fully cleaned
+    public event System.Action OnSpillCleaned;
     public SpillCleaner spillCleaner;
 
     public LayerMask spillLayerMask;
 
-    private void OnTriggerStay(Collider other)
+    public void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Spill"))
         {
@@ -19,6 +21,7 @@ public class MopCleaner : MonoBehaviour
             if (percent > 0.95f)
             {
                 Debug.Log("Spill is cleaned!");
+                OnSpillCleaned?.Invoke();
             }
         }
     }

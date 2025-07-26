@@ -117,15 +117,15 @@ public class T2_PlaceCautionSign : AbstractTask
 
     }
 
-    private IEnumerator CompleteAfterFeedback()
-    {
-        // Show feedback and wait for it to finish
-        Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Sign placed successfully!", 3f);
-        if (feedbackRoutine != null)
-            yield return feedbackRoutine;
-        base.CompleteTask();
+    // private IEnumerator CompleteAfterFeedback()
+    // {
+    //     // Show feedback and wait for it to finish
+    //     Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Sign placed successfully!", 3f);
+    //     if (feedbackRoutine != null)
+    //         yield return feedbackRoutine;
+    //     base.CompleteTask();
 
-    }
+    // }
 
     public override void ResetTask()
     {

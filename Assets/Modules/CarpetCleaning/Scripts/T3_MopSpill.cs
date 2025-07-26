@@ -5,6 +5,12 @@ using VRTraining.Core.Interfaces;
 
 public class T3_MopSpill : AbstractTask
 {
+    [Header("Spill Cleaning")]
+    [SerializeField] private SpillCleaner spillCleaner;
+    [SerializeField] private MopCleaner mopCleaner;
+    private Coroutine hintCoroutine;
+    private bool cleaningCompleted = false;
+
     public override string TaskID => "T3_MopSpill";
     public override string TaskName => "MopSpill";
     public override string Description => "Mop the spill";
@@ -18,12 +24,13 @@ public class T3_MopSpill : AbstractTask
     [SerializeField]
     public GameObject mop;
 
-        protected override void Awake()
+    protected override void Awake()
     {
         base.Awake();
         successMessage = "Spill was successfully clean!";
         failMessage = "You failed clean the spill. Try Again.";
     }
+
     public override void StartTask()
     {
         Debug.Log($"[Task] {TaskName} started");
@@ -43,7 +50,12 @@ public class T3_MopSpill : AbstractTask
         {
             Debug.Log("grab is null");
         }
+
+        // Start periodic hint coroutine
+        if (hintCoroutine != null) StopCoroutine(hintCoroutine);
+        hintCoroutine = StartCoroutine(PeriodicHintCoroutine());
     }
+
 
     private void OnMopGrabbed(SelectEnterEventArgs args)
     {
@@ -52,17 +64,57 @@ public class T3_MopSpill : AbstractTask
         ShowVisualCue(visualCueTargetTransform, null, 1f);
         if (grabInteractable != null)
             grabInteractable.selectEntered.RemoveListener(OnMopGrabbed);
+
+        // Subscribe to cleaning event
+        if (mopCleaner != null)
+            mopCleaner.OnSpillCleaned += OnSpillCleaned;
+    }
+
+    private void OnSpillCleaned()
+    {
+        CompleteTask();
+        if (mopCleaner != null)
+            mopCleaner.OnSpillCleaned -= OnSpillCleaned;
+    }
+
+    // Coroutine for periodic hints
+    private IEnumerator PeriodicHintCoroutine()
+    {
+        while (!cleaningCompleted)
+        {
+            yield return new WaitForSeconds(15f);
+            if (cleaningCompleted) yield break;
+            float cleanPercent = spillCleaner != null ? spillCleaner.GetCleanPercent() : 0f;
+            if (cleanPercent <= 0.001f)
+            {
+                feedbackManager?.ShowHint("Get close to the spill and use the mop to swipe the spill until it is clean.");
+            }
+            else
+            {
+                int percent = Mathf.RoundToInt(cleanPercent * 100f);
+                feedbackManager?.ShowHint($"Keep it up, continue cleaning, you already have cleaned {percent}%.");
+            }
+        }
     }
 
     public override void CompleteTask()
     {
         if (IsCompleted) return;
-        base.CompleteTask();
+        cleaningCompleted = true;
+        if (hintCoroutine != null) StopCoroutine(hintCoroutine);
+        if (feedbackManager != null)
+        {
+            StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
+        }
+        else
+        { base.CompleteTask(); }
     }
 
     public override void ResetTask()
     {
         base.ResetTask();
+        cleaningCompleted = false;
+        if (hintCoroutine != null) StopCoroutine(hintCoroutine);
     }
 
     public override string GetHint() => "Mop the spill";
@@ -71,5 +123,7 @@ public class T3_MopSpill : AbstractTask
     {
         Debug.LogWarning($"[Task] {TaskName} failed.");
         base.FailTask();
+
+    // Called when the spill is fully cleaned
     }
 }
