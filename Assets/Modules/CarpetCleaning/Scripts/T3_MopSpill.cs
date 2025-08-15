@@ -37,8 +37,16 @@ public class T3_MopSpill : AbstractTask
         SetHighlightTarget(mop);
         if (IsTrainingMode) SetHighlight(true, false);
         feedbackManager?.ShowHint("Grab the mop.");
+        BindGrabbingMop();
 
-        // Find XRGrabInteractable and enable it if needed
+        // Start periodic hint coroutine
+        if (hintCoroutine != null) StopCoroutine(hintCoroutine);
+        hintCoroutine = StartCoroutine(PeriodicHintCoroutine());
+    }
+
+    private void BindGrabbingMop()
+    {
+        // Find XRGrabInteractable, enable it if needed and bind the entered event
         grabInteractable = mop.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
         if (grabInteractable != null)
         {
@@ -50,12 +58,7 @@ public class T3_MopSpill : AbstractTask
         {
             Debug.Log("grab is null");
         }
-
-        // Start periodic hint coroutine
-        if (hintCoroutine != null) StopCoroutine(hintCoroutine);
-        hintCoroutine = StartCoroutine(PeriodicHintCoroutine());
     }
-
 
     private void OnMopGrabbed(SelectEnterEventArgs args)
     {
