@@ -33,11 +33,11 @@ public class T1_AssessSpill : AbstractTask
 
     IEnumerator CheckLineOfSight()
     {
-        Debug.Log("TRAINING MODE:" + IsTrainingMode);
+        // Debug.Log("TRAINING MODE:" + IsTrainingMode);
         // Start highlight immediately if in training mode
         if (IsTrainingMode)
         {
-            Debug.Log("start highlight");
+            // Debug.Log("start highlight");
             SetHighlight(true, false);
             wasHighlighted = true;
         }
@@ -86,12 +86,12 @@ public class T1_AssessSpill : AbstractTask
         float maxDistance = lookDistance;
 
         // Visualize the spherecast in the Scene view
-        Debug.DrawRay(origin, direction * maxDistance, Color.yellow);
+        // Debug.DrawRay(origin, direction * maxDistance, Color.yellow);
 
         // Draw circles at the start and end of the cast to represent the sphere radius
-        Vector3 end = origin + direction * maxDistance;
-        DrawCircle(origin, direction, lookRadius, Color.limeGreen);
-        DrawCircle(end, direction, lookRadius, Color.limeGreen);
+        // Vector3 end = origin + direction * maxDistance;
+        // DrawCircle(origin, direction, lookRadius, Color.limeGreen);
+        // DrawCircle(end, direction, lookRadius, Color.limeGreen);
 
         RaycastHit hit;
         if (Physics.SphereCast(origin, lookRadius, direction, out hit, maxDistance))

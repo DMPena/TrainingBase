@@ -20,7 +20,7 @@ public class MopCleaner : MonoBehaviour
 
             if (percent > 0.95f)
             {
-                Debug.Log("Spill is cleaned!");
+                // Debug.Log("Spill is cleaned!");
                 OnSpillCleaned?.Invoke();
             }
         }

@@ -33,7 +33,7 @@ public class SpillCleaner : MonoBehaviour
         // Get spill plane bounds for radius calculation
         var mf = spillRenderer.GetComponent<MeshFilter>();
         spillSize = mf.mesh.bounds.size;
-        Debug.Log($"Spill size: {spillSize}");
+        // Debug.Log($"Spill size: {spillSize}");
     }
 
     /// <summary>
@@ -48,20 +48,22 @@ public class SpillCleaner : MonoBehaviour
 
         Vector3 rayOrigin = mopTip.position;
         Vector3 rayDir = -Vector3.up;
-        Debug.Log($"[SpillCleaner] Raycast from {rayOrigin} dir {rayDir} with layerMask {spillLayerMask}");
+        // Debug.Log($"[SpillCleaner] Raycast from {rayOrigin} dir {rayDir} with layerMask {spillLayerMask}");
 
         if (Physics.Raycast(rayOrigin, rayDir, out RaycastHit hit, 2f, spillLayerMask))
         {
-            Debug.Log($"[SpillCleaner] Raycast hit: {hit.collider.gameObject.name} at {hit.point}, UV: {hit.textureCoord}");
+            // Use raycast-provided UV coordinates
             Vector2 uv = hit.textureCoord;
+            uv.x = Mathf.Clamp01(uv.x);
+            uv.y = Mathf.Clamp01(uv.y);
             int x = Mathf.RoundToInt(uv.x * (maskResolution - 1));
             int y = Mathf.RoundToInt(uv.y * (maskResolution - 1));
-            Debug.Log($"[SpillCleaner] Mask coords: x={x}, y={y}, maskResolution={maskResolution}");
+            // Debug.Log($"[SpillCleaner] Mask coords: x={x}, y={y}, maskResolution={maskResolution}");
 
             // Use a single radius for both axes to get a circular effect
             float avgSize = (spillSize.x + spillSize.z) * 0.5f;
             int radius = Mathf.Max(2, Mathf.RoundToInt(cleanRadius / avgSize * maskResolution));
-            Debug.Log($"[SpillCleaner] Cleaning radius: radius={radius}");
+            // Debug.Log($"[SpillCleaner] Cleaning radius: radius={radius}");
 
             // Visual debug
             lastCleanWorldPos = hit.point;
@@ -86,7 +88,7 @@ public class SpillCleaner : MonoBehaviour
                 }
             maskTex.SetPixels32(maskPixels);
             maskTex.Apply();
-            Debug.Log($"[SpillCleaner] Cleaned {cleaned} pixels at mop tip position {mopTip.position}");
+            // Debug.Log($"[SpillCleaner] Cleaned {cleaned} pixels at mop tip position {mopTip.position}");
         } else {
             Debug.LogWarning("[SpillCleaner] Raycast did not hit any spill object.");
         }
@@ -101,7 +103,7 @@ public class SpillCleaner : MonoBehaviour
         foreach (var px in maskPixels)
             if (px.a <= 128) clean++;
         float percent = (float)clean / maskPixels.Length;
-        Debug.Log($"GetCleanPercent: clean={clean}, percent={percent:P2}");
+        // Debug.Log($"GetCleanPercent: clean={clean}, percent={percent:P2}");
         return percent;
     }
 
