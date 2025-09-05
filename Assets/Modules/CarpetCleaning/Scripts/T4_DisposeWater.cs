@@ -18,6 +18,8 @@ public class T4_DisposeWater : AbstractTask
     public override string Description => "Grab the bucker and place it near the spill to dispose the water.";
     public override bool IsOptional => false;
 
+    public bool isHoveringCorrectPlace { get; protected set; }
+
     protected override void Awake()
     {
         base.Awake();
@@ -34,7 +36,7 @@ public class T4_DisposeWater : AbstractTask
         BindGrabbingBucket();
         // TODO: Implement dispose water logic here
         // Simulate auto-completion for now
-        CompleteTask();
+        // CompleteTask();
     }
 
     private void BindGrabbingBucket()
@@ -61,6 +63,41 @@ public class T4_DisposeWater : AbstractTask
         if (grabInteractable != null)
             grabInteractable.selectEntered.RemoveListener(OnBucketGrabbed);
 
+    }
+
+    public void OnSignReleased()
+    {
+        Debug.Log("OnBucketReleased:");
+
+        if (isHoveringCorrectPlace)
+        {
+            Debug.Log("allowed distance placed:");
+            HideVisualCue();
+            CompleteTask();
+        }
+        else
+        {
+            Debug.LogWarning("NOT allowed distance placed:");
+            HideVisualCue();
+            if (IsTrainingMode)
+            {
+                feedbackManager?.ShowHint("Try again: Place the bucket closer to the marked area.");
+            }
+            else
+            {
+                FailTask();
+            }
+        }
+    }
+
+    public void SetHoveringCorrectPlaceTrue()
+    {
+        isHoveringCorrectPlace = true;
+    }
+
+    public void SetHoveringCorrectPlaceFalse()
+    {
+        isHoveringCorrectPlace = false;
     }
 
     public override void CompleteTask()
