@@ -75,6 +75,7 @@ public class T3_MopSpill : AbstractTask
 
     private void OnSpillCleaned()
     {
+        HideVisualCue();
         CompleteTask();
         if (mopCleaner != null)
             mopCleaner.OnSpillCleaned -= OnSpillCleaned;

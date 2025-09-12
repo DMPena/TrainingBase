@@ -124,3 +124,6 @@ yarn.lock
 *.opendb
 *.VC.opendb
 
+# Ignore XR Interaction Toolkit sample assets (reinstallable via Package Manager)
+/Assets/Samples/XR Interaction Toolkit/**
+

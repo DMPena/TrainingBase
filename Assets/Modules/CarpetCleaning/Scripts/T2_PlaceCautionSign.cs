@@ -22,7 +22,6 @@ public class T2_PlaceCautionSign : AbstractTask
 
     public bool isHoveringCorrectPlace { get; protected set; }
 
-    [SerializeField] private GameObject placementTarget; // Assign visual cue or spill area
     [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
 
     public override string GetHint() => "Try looking at the object directly.";

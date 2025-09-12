@@ -16,7 +16,7 @@ public class MopCleaner : MonoBehaviour
             spillCleaner.CleanAtMopTip(this.transform, spillLayerMask);
 
             float percent = spillCleaner.GetCleanPercent();
-            Debug.Log($"Cleaning... {percent:P1} clean");
+            // Debug.Log($"Cleaning... {percent:P1} clean");
 
             if (percent > 0.95f)
             {
