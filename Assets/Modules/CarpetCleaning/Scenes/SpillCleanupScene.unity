@@ -3054,6 +3054,7 @@ Transform:
   - {fileID: 1096503319}
   - {fileID: 962976305}
   - {fileID: 651585327}
+  - {fileID: 1399894279}
   - {fileID: 1820585060}
   - {fileID: 2094464808}
   m_Father: {fileID: 0}
@@ -3872,8 +3873,8 @@ MonoBehaviour:
   m_HoverEntered:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2094464809}
-        m_TargetAssemblyTypeName: T4_DisposeWater, TrainingBase
+      - m_Target: {fileID: 1399894280}
+        m_TargetAssemblyTypeName: T2_2_PlaceBucket, TrainingBase
         m_MethodName: SetHoveringCorrectPlaceTrue
         m_Mode: 1
         m_Arguments:
@@ -3887,8 +3888,8 @@ MonoBehaviour:
   m_HoverExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2094464809}
-        m_TargetAssemblyTypeName: T4_DisposeWater, TrainingBase
+      - m_Target: {fileID: 1399894280}
+        m_TargetAssemblyTypeName: T2_2_PlaceBucket, TrainingBase
         m_MethodName: SetHoveringCorrectPlaceFalse
         m_Mode: 1
         m_Arguments:
@@ -3926,7 +3927,7 @@ MonoBehaviour:
   m_InteractableHoverScale: 1
   m_RecycleDelayTime: 1
   m_HoverSocketSnapping: 1
-  m_SocketSnappingRadius: 0.1
+  m_SocketSnappingRadius: 2
   m_SocketScaleMode: 0
   m_FixedScale: {x: 1, y: 1, z: 1}
   m_TargetBoundsSize: {x: 1, y: 1, z: 1}
@@ -4021,6 +4022,60 @@ Transform:
   - {fileID: 1870616899}
   m_Father: {fileID: 1672883782}
   m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
+--- !u!1 &1399894278
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1399894279}
+  - component: {fileID: 1399894280}
+  m_Layer: 0
+  m_Name: Task_02_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1399894279
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399894278}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1117926857}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1399894280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1399894278}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a44bad6bf44eb9449becf0e3228b936c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  visualCue: {fileID: 1278578641}
+  visualCueTargetTransform: {fileID: 1467941930}
+  visualCueOffset: {x: 0, y: 0, z: 0}
+  visualCueStartSize: 10
+  successMessage: Task completed successfully!
+  failMessage: Task failed.
+  modeProviderSource: {fileID: 0}
+  bucket: {fileID: 2058171172}
+  grabInteractable: {fileID: 2058171177}
+  feedbackManager: {fileID: 1901903721}
 --- !u!1 &1461165101
 GameObject:
   m_ObjectHideFlags: 0
@@ -5532,8 +5587,8 @@ MonoBehaviour:
   taskBehaviours:
   - {fileID: 962976306}
   - {fileID: 651585328}
+  - {fileID: 1399894280}
   - {fileID: 1820585061}
-  - {fileID: 2094464809}
 --- !u!1001 &1902961600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5610,6 +5665,7 @@ GameObject:
   - component: {fileID: 2058171174}
   - component: {fileID: 2058171178}
   - component: {fileID: 2058171177}
+  - component: {fileID: 2058171179}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -5753,9 +5809,9 @@ MonoBehaviour:
   m_LastSelectExited:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2094464809}
-        m_TargetAssemblyTypeName: T4_DisposeWater, TrainingBase
-        m_MethodName: OnSignReleased
+      - m_Target: {fileID: 1399894280}
+        m_TargetAssemblyTypeName: T2_2_PlaceBucket, TrainingBase
+        m_MethodName: OnObjectReleased
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5817,7 +5873,7 @@ MonoBehaviour:
   m_SmoothScale: 1
   m_SmoothScaleAmount: 8
   m_TightenScale: 0.1
-  m_ThrowOnDetach: 1
+  m_ThrowOnDetach: 0
   m_ThrowSmoothingDuration: 0.25
   m_ThrowSmoothingCurve:
     serializedVersion: 2
@@ -5869,6 +5925,23 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!114 &2058171179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2058171172}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6a22c787ece9074f9c99174cd0b4eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  highlightMaterial: {fileID: 2100000, guid: 4c57c7759edefeb4e838d09789915535, type: 2}
+  outlineMaterial: {fileID: 2100000, guid: fd895b6d6b0e86f4f9f7b19d6fc5eb28, type: 2}
+  useOutlineOnly: 0
+  pulseSpeed: 0.3
+  pulseColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &2094464807
 GameObject:
   m_ObjectHideFlags: 0
@@ -5885,7 +5958,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2094464808
 Transform:
   m_ObjectHideFlags: 0

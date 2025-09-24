@@ -62,12 +62,11 @@ public class T2_PlaceCautionSign : AbstractTask
             grabInteractable.selectEntered.RemoveListener(OnSignGrabbed);
     }
 
-    public void OnSignPlaced()
-    {
-        SetHighlight(false, false);
-        CompleteTask();
-    }
-
+    // public void OnSignPlaced()
+    // {
+    //     SetHighlight(false, false);
+    //     CompleteTask();
+    // }
     public void OnSignReleased()
     {
         Debug.Log("OnSignReleased:");
@@ -115,16 +114,6 @@ public class T2_PlaceCautionSign : AbstractTask
         { base.CompleteTask(); }
 
     }
-
-    // private IEnumerator CompleteAfterFeedback()
-    // {
-    //     // Show feedback and wait for it to finish
-    //     Coroutine feedbackRoutine = feedbackManager.ShowSuccessFeedback("Sign placed successfully!", 3f);
-    //     if (feedbackRoutine != null)
-    //         yield return feedbackRoutine;
-    //     base.CompleteTask();
-
-    // }
 
     public override void ResetTask()
     {
