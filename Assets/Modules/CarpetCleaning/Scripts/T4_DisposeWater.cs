@@ -7,6 +7,8 @@ public class T4_DisposeWater : AbstractTask
 {
     [Header("Dispose Water")]
     [SerializeField] private GameObject bucket;
+    [SerializeField] private Collider mop;
+    [SerializeField] private Collider bucketCollider;
 
     [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
 
@@ -15,7 +17,7 @@ public class T4_DisposeWater : AbstractTask
 
     public override string TaskID => "T4_DisposeWater";
     public override string TaskName => "DisposeWater";
-    public override string Description => "Grab the bucker and place it near the spill to dispose the water.";
+    public override string Description => "Place the mop in the bucket to dispose the water.";
     public override bool IsOptional => false;
 
     public bool isHoveringCorrectPlace { get; protected set; }
@@ -25,6 +27,7 @@ public class T4_DisposeWater : AbstractTask
         base.Awake();
         successMessage = "Water was successfully disposed!";
         failMessage = "You failed to dispose the water. Try Again.";
+        bucketCollider.enabled = false;
     }
 
     public override void StartTask()
@@ -32,27 +35,8 @@ public class T4_DisposeWater : AbstractTask
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(bucket);
         if (IsTrainingMode) SetHighlight(true, false);
-        feedbackManager?.ShowHint("Grab the bucker and place it near the spill.");
-        BindGrabbingBucket();
-        // TODO: Implement dispose water logic here
-        // Simulate auto-completion for now
-        // CompleteTask();
-    }
-
-    private void BindGrabbingBucket()
-    {
-        // Find XRGrabInteractable and enable it if needed
-        grabInteractable = bucket.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
-        if (grabInteractable != null)
-        {
-            if (!grabInteractable.enabled)
-                grabInteractable.enabled = true;
-            grabInteractable.selectEntered.AddListener(OnBucketGrabbed);
-        }
-        else
-        {
-            Debug.Log("grab is null");
-        }
+        feedbackManager?.ShowHint("Place the mop in the bucket to dispose the water.");
+        bucketCollider.enabled = true;
     }
 
     private void OnBucketGrabbed(SelectEnterEventArgs arg0)

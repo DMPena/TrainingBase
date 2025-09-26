@@ -3995,6 +3995,11 @@ ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
   m_PrefabInstance: {fileID: 1166570953}
   m_PrefabAsset: {fileID: 0}
+--- !u!135 &1290489097 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 2557924668860415471, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+  m_PrefabInstance: {fileID: 4719197500680317428}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1334342525
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4300,6 +4305,18 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1380602689}
+        m_TargetAssemblyTypeName: UnityEngine.Collider, UnityEngine
+        m_MethodName: set_enabled
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4719197500680317433}
         m_TargetAssemblyTypeName: UnityEngine.Collider, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
@@ -5976,6 +5993,7 @@ MonoBehaviour:
   - {fileID: 651585328}
   - {fileID: 1399894280}
   - {fileID: 1820585061}
+  - {fileID: 2094464809}
 --- !u!1001 &1902961600
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6059,7 +6077,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2094464808
 Transform:
   m_ObjectHideFlags: 0
@@ -6094,7 +6112,9 @@ MonoBehaviour:
   successMessage: Task completed successfully!
   failMessage: Task failed.
   modeProviderSource: {fileID: 0}
-  bucket: {fileID: 0}
+  bucket: {fileID: 378144776}
+  mop: {fileID: 5095321167053174833}
+  bucketCollider: {fileID: 1290489097}
   grabInteractable: {fileID: 0}
   feedbackManager: {fileID: 1901903721}
 --- !u!1 &2103272652
@@ -11180,21 +11200,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1883217319}
     m_Modifications:
+    - target: {fileID: 2227224093807938323, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+      propertyPath: taskToNotify
+      value: 
+      objectReference: {fileID: 2094464809}
     - target: {fileID: 3550972237306286630, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
       propertyPath: m_LastSelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1399894280}
     - target: {fileID: 3980384411558220242, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.836
+      value: 9.847
       objectReference: {fileID: 0}
     - target: {fileID: 3980384411558220242, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.174
+      value: 0.1518
       objectReference: {fileID: 0}
     - target: {fileID: 3980384411558220242, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.041
+      value: 2.098
       objectReference: {fileID: 0}
     - target: {fileID: 3980384411558220242, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11228,22 +11252,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: II_Bucket
       objectReference: {fileID: 0}
-    - target: {fileID: 6536962177243259583, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7976369760565534993, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
-      propertyPath: m_Size.x
-      value: 0.21
-      objectReference: {fileID: 0}
-    - target: {fileID: 7976369760565534993, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
-      propertyPath: m_Size.y
-      value: 0.37
-      objectReference: {fileID: 0}
-    - target: {fileID: 7976369760565534993, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
-      propertyPath: m_Size.z
-      value: 0.3
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11265,6 +11273,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!65 &4719197500680317433 stripped
+BoxCollider:
+  m_CorrespondingSourceObject: {fileID: 7976369760565534993, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+  m_PrefabInstance: {fileID: 4719197500680317428}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4732506377844694981
 GameObject:
   m_ObjectHideFlags: 0
@@ -11719,13 +11732,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: II_Mop
       objectReference: {fileID: 0}
+    - target: {fileID: 3756504380152907752, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
+      propertyPath: m_TagString
+      value: MopTip
+      objectReference: {fileID: 0}
     - target: {fileID: 5737801445670838055, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
       propertyPath: m_Height
       value: 1.15
       objectReference: {fileID: 0}
     - target: {fileID: 8741517849758318208, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.9475346
+      value: 7.552
       objectReference: {fileID: 0}
     - target: {fileID: 8741517849758318208, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
       propertyPath: m_LocalPosition.y
@@ -11733,7 +11750,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8741517849758318208, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2.6837
+      value: 2.837
       objectReference: {fileID: 0}
     - target: {fileID: 8741517849758318208, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -11787,6 +11804,11 @@ MonoBehaviour:
 --- !u!1 &5095321167053174832 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2113858301022266358, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
+  m_PrefabInstance: {fileID: 5095321167053174829}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &5095321167053174833 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 218906507575326721, guid: 9de1d91503808684785f4cf8bc725fd3, type: 3}
   m_PrefabInstance: {fileID: 5095321167053174829}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5148376059705101876
