@@ -62,11 +62,6 @@ public class T2_PlaceCautionSign : AbstractTask
             grabInteractable.selectEntered.RemoveListener(OnSignGrabbed);
     }
 
-    // public void OnSignPlaced()
-    // {
-    //     SetHighlight(false, false);
-    //     CompleteTask();
-    // }
     public void OnSignReleased()
     {
         Debug.Log("OnSignReleased:");
