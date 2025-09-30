@@ -63,7 +63,11 @@ public class DisposeZone : MonoBehaviour
 
     private void NotifyEntered()
     {
-        if (taskToNotify != null) taskToNotify.SetHoveringCorrectPlaceTrue();
+        if (taskToNotify != null)
+        {
+            taskToNotify.SetHoveringCorrectPlaceTrue();
+            taskToNotify.OnWaterDisposed();
+        }
     }
 
     private void NotifyExited()

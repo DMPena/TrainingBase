@@ -17,7 +17,7 @@ public class T4_DisposeWater : AbstractTask
 
     public override string TaskID => "T4_DisposeWater";
     public override string TaskName => "DisposeWater";
-    public override string Description => "Place the mop in the bucket to dispose the water.";
+    public override string Description => "Hold the mop in the bucket for 2 seconds to dispose the water.";
     public override bool IsOptional => false;
 
     public bool isHoveringCorrectPlace { get; protected set; }
@@ -33,42 +33,32 @@ public class T4_DisposeWater : AbstractTask
     public override void StartTask()
     {
         Debug.Log($"[Task] {TaskName} started");
-        SetHighlightTarget(bucket);
+        SetHighlightTarget(bucket); // bucket dwell part must be split and only that Highlight 
         if (IsTrainingMode) SetHighlight(true, false);
-        feedbackManager?.ShowHint("Place the mop in the bucket to dispose the water.");
+        feedbackManager?.ShowHint("Hold the mop in the bucket for 2 seconds to dispose the water.");
         bucketCollider.enabled = true;
     }
 
-    private void OnBucketGrabbed(SelectEnterEventArgs arg0)
+    public void OnWaterDisposed()
     {
-        SetHighlight(false, false);
-        feedbackManager?.ShowHint("Place the bucket near the spill");
-        ShowVisualCue(visualCueTargetTransform, null, 1f);
-        if (grabInteractable != null)
-            grabInteractable.selectEntered.RemoveListener(OnBucketGrabbed);
-
-    }
-
-    public void OnSignReleased()
-    {
-        Debug.Log("OnBucketReleased:");
 
         if (isHoveringCorrectPlace)
         {
-            Debug.Log("allowed distance placed:");
+            Debug.Log("Water disposed");
+            SetHighlight(false, false);
             HideVisualCue();
             CompleteTask();
         }
         else
         {
-            Debug.LogWarning("NOT allowed distance placed:");
             HideVisualCue();
             if (IsTrainingMode)
             {
-                feedbackManager?.ShowHint("Try again: Place the bucket closer to the marked area.");
+                feedbackManager?.ShowHint("Try again: Hold the mop in the bucket for 2 seconds to dispose the water.");
             }
             else
             {
+                // consider how to handle failling the task of dispose water, maybe if user drops the mop
                 FailTask();
             }
         }
