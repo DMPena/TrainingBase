@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.XR.Interaction.Toolkit;
 using VRTraining.Core.Interfaces;
+using Unity.XR.CoreUtils;
 
 public class T3_MopSpill : AbstractTask
 {
@@ -53,6 +54,23 @@ public class T3_MopSpill : AbstractTask
             if (!grabInteractable.enabled)
                 grabInteractable.enabled = true;
             grabInteractable.selectEntered.AddListener(OnMopGrabbed);
+            grabInteractable.selectExited.AddListener(OnMopReleased);
+        }
+        else
+        {
+            Debug.Log("grab is null");
+        }
+    }
+    private void UnbindGrabbingMop()
+    {
+        // Find XRGrabInteractable, enable it if needed and bind the entered event
+        grabInteractable = mop.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
+        if (grabInteractable != null)
+        {
+            if (!grabInteractable.enabled)
+                grabInteractable.enabled = true;
+            grabInteractable.selectEntered.RemoveListener(OnMopGrabbed);
+            grabInteractable.selectExited.RemoveListener(OnMopReleased);
         }
         else
         {
@@ -71,6 +89,22 @@ public class T3_MopSpill : AbstractTask
         // Subscribe to cleaning event
         if (mopCleaner != null)
             mopCleaner.OnSpillCleaned += OnSpillCleaned;
+    }
+
+    private void OnMopReleased(SelectExitEventArgs args)
+    {
+        if (IsTrainingMode)
+        {
+            feedbackManager?.ShowHint("Get close to the spill and use the mop to swipe the spill until it is clean.");
+            ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
+            SetHighlight(true, false);
+            if (grabInteractable != null)
+                grabInteractable.selectEntered.AddListener(OnMopGrabbed);
+
+            if (mopCleaner != null)
+                mopCleaner.OnSpillCleaned -= OnSpillCleaned;
+        }
+
     }
 
     private void OnSpillCleaned()
@@ -105,6 +139,7 @@ public class T3_MopSpill : AbstractTask
     {
         if (IsCompleted) return;
         cleaningCompleted = true;
+        UnbindGrabbingMop();
         if (hintCoroutine != null) StopCoroutine(hintCoroutine);
         if (feedbackManager != null)
         {
@@ -128,6 +163,6 @@ public class T3_MopSpill : AbstractTask
         Debug.LogWarning($"[Task] {TaskName} failed.");
         base.FailTask();
 
-    // Called when the spill is fully cleaned
+        // Called when the spill is fully cleaned
     }
 }
