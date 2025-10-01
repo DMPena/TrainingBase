@@ -55,7 +55,7 @@ public class T2_2_PlaceBucket : AbstractTask
     {
         SetHighlight(false, false);
         feedbackManager?.ShowHint("Place the bucket near the spill");
-        ShowVisualCue(visualCueTargetTransform, null, 1f);
+        ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
         if (grabInteractable != null)
             grabInteractable.selectEntered.RemoveListener(OnBucketGrabbed);
 

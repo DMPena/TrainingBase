@@ -1566,7 +1566,7 @@ MonoBehaviour:
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 1018304158}
   visualCueOffset: {x: 0, y: 0, z: 0}
-  visualCueStartSize: 5
+  visualCueStartSize: 1.5
   successMessage: Task completed successfully!
   failMessage: Task failed.
   modeProviderSource: {fileID: 0}
@@ -3559,7 +3559,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4299738629470430756, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.6700001
+      value: 2.979
       objectReference: {fileID: 0}
     - target: {fileID: 4299738629470430756, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3611,6 +3611,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: CollisionModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
+      propertyPath: InitialModule.rotation3D
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
@@ -4607,7 +4611,7 @@ MonoBehaviour:
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 1467941930}
   visualCueOffset: {x: 0, y: 0, z: 0}
-  visualCueStartSize: 10
+  visualCueStartSize: 1.5
   successMessage: Task completed successfully!
   failMessage: Task failed.
   modeProviderSource: {fileID: 0}
@@ -5461,7 +5465,7 @@ MonoBehaviour:
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 191988332}
   visualCueOffset: {x: 0, y: 0, z: 0}
-  visualCueStartSize: 10
+  visualCueStartSize: 1.5
   successMessage: Task completed successfully!
   failMessage: Task failed.
   modeProviderSource: {fileID: 0}
@@ -6241,7 +6245,7 @@ MonoBehaviour:
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 1467941930}
   visualCueOffset: {x: 0, y: 0, z: 0}
-  visualCueStartSize: 10
+  visualCueStartSize: 1.5
   successMessage: Task completed successfully!
   failMessage: Task failed.
   modeProviderSource: {fileID: 0}

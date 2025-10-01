@@ -57,7 +57,7 @@ public class T2_PlaceCautionSign : AbstractTask
     {
         SetHighlight(false, false);
         feedbackManager?.ShowHint("Place the sign in the marked area.");
-        ShowVisualCue(visualCueTargetTransform, null, 1f);
+        ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
         if (grabInteractable != null)
             grabInteractable.selectEntered.RemoveListener(OnSignGrabbed);
     }

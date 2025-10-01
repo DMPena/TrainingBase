@@ -64,7 +64,7 @@ public class T3_MopSpill : AbstractTask
     {
         SetHighlight(false, false);
         feedbackManager?.ShowHint("Get close to the spill and use the mop to swipe the spill until it is clean.");
-        ShowVisualCue(visualCueTargetTransform, null, 1f);
+        ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
         if (grabInteractable != null)
             grabInteractable.selectEntered.RemoveListener(OnMopGrabbed);
 
