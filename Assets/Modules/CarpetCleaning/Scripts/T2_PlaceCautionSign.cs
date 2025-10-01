@@ -75,10 +75,13 @@ public class T2_PlaceCautionSign : AbstractTask
         else
         {
             Debug.LogWarning("NOT allowed distance placed:");
-            HideVisualCue();
             if (IsTrainingMode)
             {
+
                 feedbackManager?.ShowHint("Try again: Place the sign closer to the marked area.");
+                SetHighlight(true, false);
+                if (grabInteractable != null)
+                grabInteractable.selectEntered.AddListener(OnSignGrabbed);
                 // Optionally, reset sign position here
             }
             else

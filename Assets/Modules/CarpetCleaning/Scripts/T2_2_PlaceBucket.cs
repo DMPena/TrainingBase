@@ -77,6 +77,9 @@ public class T2_2_PlaceBucket : AbstractTask
             if (IsTrainingMode)
             {
                 feedbackManager?.ShowHint("Try again: Place the bucket closer to the marked area.");
+                SetHighlight(true, false);
+                if (grabInteractable != null)
+                grabInteractable.selectEntered.AddListener(OnBucketGrabbed);
             }
             else
             {
