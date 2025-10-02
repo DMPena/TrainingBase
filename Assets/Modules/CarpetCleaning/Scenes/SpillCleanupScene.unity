@@ -418,7 +418,7 @@ MonoBehaviour:
   outlineMaterial: {fileID: 2100000, guid: fd895b6d6b0e86f4f9f7b19d6fc5eb28, type: 2}
   useOutlineOnly: 0
   pulseSpeed: 0.3
-  pulseColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  pulseColor: {r: 0.1960784, g: 0.8039216, b: 0.1960784, a: 0.50980395}
 --- !u!1001 &110225826
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1039,6 +1039,42 @@ PrefabInstance:
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: pulseSpeed
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: pulseColor.a
+      value: 0.50980395
+      objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: pulseColor.b
+      value: 0.1960784
+      objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: pulseColor.g
+      value: 0.8039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: pulseColor.r
+      value: 0.1960784
+      objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: useOutlineOnly
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: outlineMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: fd895b6d6b0e86f4f9f7b19d6fc5eb28, type: 2}
+    - target: {fileID: 4901360482112896496, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
+      propertyPath: highlightMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: fd895b6d6b0e86f4f9f7b19d6fc5eb28, type: 2}
     - target: {fileID: 4933174828056852071, guid: 6202a5ddf6e1adb468f3ab3441624850, type: 3}
       propertyPath: m_Name
       value: II_CautionSign
@@ -1585,7 +1621,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 589a3881a26b1f34eb5e2859bfc9d1bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightTarget: {fileID: 0}
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 1018304158}
   visualCueOffset: {x: 0, y: 0, z: 0}
@@ -2876,7 +2911,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 991353592bc546e47bbb745f3276d577, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightTarget: {fileID: 0}
   visualCue: {fileID: 0}
   visualCueTargetTransform: {fileID: 0}
   visualCueOffset: {x: 0, y: 0, z: 0}
@@ -3480,7 +3514,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b252f1329d57044ba72d772841a1245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightTarget: {fileID: 0}
   visualCue: {fileID: 0}
   visualCueTargetTransform: {fileID: 0}
   visualCueOffset: {x: 0, y: 0, z: 0}
@@ -3801,6 +3834,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1763277165867629938, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1883230248363655243, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1883230248363655243, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_EnableFarCasting
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8748500131873809389, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8877177980677234388, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8877177980677234388, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_EnableFarCasting
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -4633,7 +4690,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a44bad6bf44eb9449becf0e3228b936c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightTarget: {fileID: 104840758}
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 1467941930}
   visualCueOffset: {x: 0, y: 0, z: 0}
@@ -5488,7 +5544,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f29983e09e0c8b41aaff2417fdf73fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightTarget: {fileID: 0}
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 191988332}
   visualCueOffset: {x: 0, y: 0, z: 0}
@@ -6269,7 +6324,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0da636819adb91a40be6d377b7ec028c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highlightTarget: {fileID: 0}
   visualCue: {fileID: 1278578641}
   visualCueTargetTransform: {fileID: 1467941930}
   visualCueOffset: {x: 0, y: 0, z: 0}
@@ -11420,6 +11474,26 @@ PrefabInstance:
     - target: {fileID: 5996780738212252836, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
       propertyPath: m_Name
       value: II_Bucket
+      objectReference: {fileID: 0}
+    - target: {fileID: 6002121218311325491, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+      propertyPath: pulseSpeed
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6002121218311325491, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+      propertyPath: pulseColor.a
+      value: 0.50980395
+      objectReference: {fileID: 0}
+    - target: {fileID: 6002121218311325491, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+      propertyPath: pulseColor.b
+      value: 0.1960784
+      objectReference: {fileID: 0}
+    - target: {fileID: 6002121218311325491, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+      propertyPath: pulseColor.g
+      value: 0.8039216
+      objectReference: {fileID: 0}
+    - target: {fileID: 6002121218311325491, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
+      propertyPath: pulseColor.r
+      value: 0.1960784
       objectReference: {fileID: 0}
     - target: {fileID: 8648583568986695199, guid: ce8be3aeb17716841882dd756eea29d4, type: 3}
       propertyPath: m_LocalPosition.y
