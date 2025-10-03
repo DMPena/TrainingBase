@@ -7,7 +7,8 @@ public class T2_2_PlaceBucket : AbstractTask
 {
     public override string TaskID => "T2_2_PlaceBucket";
     public override string TaskName => "PlaceBucket";
-    public override string Description => "Grab the bucker and place it near the spill to dispose the water.";
+    public override string Description => "Pick up the bucket and place it near the marked spill area so water can be disposed safely.";
+    public override string GetHint() => "The bucket is nearby — move closer, grab it with your controller and place it near the spill to collect water.";
     public override bool IsOptional => false;
     public bool isHoveringCorrectPlace { get; protected set; }
 
@@ -19,7 +20,9 @@ public class T2_2_PlaceBucket : AbstractTask
     [SerializeField]
     private SimpleFeedbackManager feedbackManager;
 
-    public override string GetHint() => "Grab the bucket";
+    private Coroutine hintCoroutine;
+    private bool isGrabbed = false;
+
     protected override void Awake()
     {
         base.Awake();
@@ -31,8 +34,18 @@ public class T2_2_PlaceBucket : AbstractTask
     {
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(bucket);
-        if (IsTrainingMode) SetHighlight(true, false);
-        feedbackManager?.ShowHint("Grab the bucker and place it near the spill.");
+        feedbackManager?.ShowHint(Description);
+        if (IsTrainingMode) 
+        {
+            SetHighlight(true, false);
+            if (feedbackManager != null && hintCoroutine == null)
+            {
+                hintCoroutine = StartHintTimer(hintDelay, () => {
+                    if (!IsCompleted && !isGrabbed)
+                        feedbackManager?.ShowHint(GetHint());
+                });
+            }
+        }
         BindGrabbingBucket();
     }
 
@@ -54,6 +67,9 @@ public class T2_2_PlaceBucket : AbstractTask
     private void OnBucketGrabbed(SelectEnterEventArgs arg0)
     {
         SetHighlight(false, false);
+        // cancel any pending hint and mark grabbed
+        CancelHintTimer(ref hintCoroutine);
+        isGrabbed = true;
         feedbackManager?.ShowHint("Place the bucket near the spill");
         ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
         if (grabInteractable != null)
@@ -79,7 +95,14 @@ public class T2_2_PlaceBucket : AbstractTask
                 feedbackManager?.ShowHint("Try again: Place the bucket closer to the marked area.");
                 SetHighlight(true, false);
                 if (grabInteractable != null)
-                grabInteractable.selectEntered.AddListener(OnBucketGrabbed);
+                    grabInteractable.selectEntered.AddListener(OnBucketGrabbed);
+                // restart hint timer if available
+                CancelHintTimer(ref hintCoroutine);
+                if (feedbackManager != null)
+                    hintCoroutine = StartHintTimer(hintDelay, () => {
+                        if (!IsCompleted && !isGrabbed)
+                            feedbackManager?.ShowHint(GetHint());
+                    });
             }
             else
             {
@@ -101,6 +124,7 @@ public class T2_2_PlaceBucket : AbstractTask
     public override void CompleteTask()
     {
         if (IsCompleted) return;
+        CancelHintTimer(ref hintCoroutine);
         if (feedbackManager != null)
         {
             StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
@@ -111,6 +135,7 @@ public class T2_2_PlaceBucket : AbstractTask
 
     public override void ResetTask()
     {
+        CancelHintTimer(ref hintCoroutine);
         base.ResetTask();
     }
 

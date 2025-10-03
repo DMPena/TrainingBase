@@ -11,10 +11,12 @@ public class T3_MopSpill : AbstractTask
     [SerializeField] private MopCleaner mopCleaner;
     private Coroutine hintCoroutine;
     private bool cleaningCompleted = false;
+    private bool mopGrabbed = false;
 
     public override string TaskID => "T3_MopSpill";
     public override string TaskName => "MopSpill";
-    public override string Description => "Mop the spill";
+    public override string Description => "Pick up the mop to clean the spill: get close and swipe until the floor looks dry.";
+    public override string GetHint() => "If you're stuck, grab the mop and make sweeping motions over the spill until the floor looks dry.";
     public override bool IsOptional => false;
 
     [SerializeField]
@@ -37,12 +39,22 @@ public class T3_MopSpill : AbstractTask
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(mop);
         if (IsTrainingMode) SetHighlight(true, false);
-        feedbackManager?.ShowHint("Grab the mop.");
+        // show description at start regardless of mode
+        feedbackManager?.ShowHint(Description);
         BindGrabbingMop();
 
         // Start periodic hint coroutine
         if (hintCoroutine != null) StopCoroutine(hintCoroutine);
         hintCoroutine = StartCoroutine(PeriodicHintCoroutine());
+
+        // Also start a one-shot delayed hint in training mode to guide the user if they do nothing
+        if (IsTrainingMode && hintCoroutine == null)
+        {
+            hintCoroutine = StartHintTimer(hintDelay, () => {
+                if (!IsCompleted && !mopGrabbed)
+                    feedbackManager?.ShowHint(GetHint());
+            });
+        }
     }
 
     private void BindGrabbingMop()
@@ -81,7 +93,10 @@ public class T3_MopSpill : AbstractTask
     private void OnMopGrabbed(SelectEnterEventArgs args)
     {
         SetHighlight(false, false);
-        feedbackManager?.ShowHint("Get close to the spill and use the mop to swipe the spill until it is clean.");
+        // cancel any pending one-shot hint
+        CancelHintTimer(ref hintCoroutine);
+        mopGrabbed = true;
+        feedbackManager?.ShowHint("Get close to the spill to swipe until it is clean.");
         ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
         if (grabInteractable != null)
             grabInteractable.selectEntered.RemoveListener(OnMopGrabbed);
@@ -95,7 +110,7 @@ public class T3_MopSpill : AbstractTask
     {
         if (IsTrainingMode)
         {
-            feedbackManager?.ShowHint("Get close to the spill and use the mop to swipe the spill until it is clean.");
+            feedbackManager?.ShowHint("Grab the mop and get close to the spill to swipe until it is clean.");
             ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
             SetHighlight(true, false);
             if (grabInteractable != null)
@@ -140,7 +155,8 @@ public class T3_MopSpill : AbstractTask
         if (IsCompleted) return;
         cleaningCompleted = true;
         UnbindGrabbingMop();
-        if (hintCoroutine != null) StopCoroutine(hintCoroutine);
+        // cancel any pending hint timers
+        CancelHintTimer(ref hintCoroutine);
         if (feedbackManager != null)
         {
             StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
@@ -153,10 +169,8 @@ public class T3_MopSpill : AbstractTask
     {
         base.ResetTask();
         cleaningCompleted = false;
-        if (hintCoroutine != null) StopCoroutine(hintCoroutine);
+        CancelHintTimer(ref hintCoroutine);
     }
-
-    public override string GetHint() => "Mop the spill";
 
     public override void FailTask()
     {

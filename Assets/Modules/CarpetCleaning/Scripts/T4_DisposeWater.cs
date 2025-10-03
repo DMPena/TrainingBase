@@ -15,9 +15,13 @@ public class T4_DisposeWater : AbstractTask
     [SerializeField]
     private SimpleFeedbackManager feedbackManager;
 
+    private Coroutine hintCoroutine;
+
     public override string TaskID => "T4_DisposeWater";
     public override string TaskName => "DisposeWater";
-    public override string Description => "Hold the mop in the bucket for 2 seconds to dispose the water.";
+    public override string Description => "Dispose the collected water by holding the mop inside the bucket for 2 seconds.";
+
+    public override string GetHint() => "Try again: Hold the mop fully inside the bucket for a couple of seconds until the water is disposed.";
     public override bool IsOptional => false;
 
     public bool isHoveringCorrectPlace { get; protected set; }
@@ -35,7 +39,20 @@ public class T4_DisposeWater : AbstractTask
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(bucket); // bucket dwell part must be split and only that Highlight 
         if (IsTrainingMode) SetHighlight(true, false);
-        feedbackManager?.ShowHint("Hold the mop in the bucket for 2 seconds to dispose the water.");
+        // show the task description at start regardless of mode
+        if (feedbackManager != null)
+            feedbackManager.ShowHint(Description);
+
+        // in training mode, start a delayed hint to guide the user if they don't act
+        if (IsTrainingMode && feedbackManager != null)
+        {
+            // do not start multiple timers
+            if (hintCoroutine == null)
+                hintCoroutine = StartHintTimer(hintDelay, () => {
+                    if (!IsCompleted && !isHoveringCorrectPlace)
+                        feedbackManager?.ShowHint(GetHint());
+                });
+        }
         bucketCollider.enabled = true;
     }
 
@@ -45,6 +62,8 @@ public class T4_DisposeWater : AbstractTask
         if (isHoveringCorrectPlace)
         {
             Debug.Log("Water disposed");
+            // cancel any pending hint and clear highlight
+            CancelHintTimer(ref hintCoroutine);
             SetHighlight(false, false);
             HideVisualCue();
             CompleteTask();
@@ -54,7 +73,7 @@ public class T4_DisposeWater : AbstractTask
             HideVisualCue();
             if (IsTrainingMode)
             {
-                feedbackManager?.ShowHint("Try again: Hold the mop in the bucket for 2 seconds to dispose the water.");
+                feedbackManager?.ShowHint(GetHint());
             }
             else
             {
@@ -67,6 +86,8 @@ public class T4_DisposeWater : AbstractTask
     public void SetHoveringCorrectPlaceTrue()
     {
         isHoveringCorrectPlace = true;
+        // cancel pending hint when user is correctly hovering
+        CancelHintTimer(ref hintCoroutine);
     }
 
     public void SetHoveringCorrectPlaceFalse()
@@ -77,15 +98,17 @@ public class T4_DisposeWater : AbstractTask
     public override void CompleteTask()
     {
         if (IsCompleted) return;
+        // cancel any pending hint
+        CancelHintTimer(ref hintCoroutine);
         base.CompleteTask();
     }
 
     public override void ResetTask()
     {
+        // cancel any pending hint
+        CancelHintTimer(ref hintCoroutine);
         base.ResetTask();
     }
-
-    public override string GetHint() => "Dispose the water";
 
     public override void FailTask()
     {

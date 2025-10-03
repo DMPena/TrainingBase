@@ -6,7 +6,9 @@ public class T1_AssessSpill : AbstractTask
 {
     public override string TaskID => "spill_assess";
     public override string TaskName => "Assess Spill";
-    public override string Description => "Approach and look at the spill.";
+    public override string Description => "Approach the spill and look directly at it to assess the area.";
+    public override string GetHint() => "The spill is on the floor near the marked area — move closer, align your view and look straight at it to confirm.";
+
     public override bool IsOptional => false;
 
     [SerializeField] private SimpleFeedbackManager feedbackManager;
@@ -15,6 +17,8 @@ public class T1_AssessSpill : AbstractTask
     [SerializeField] private float lookRadius = 0.3f;      // How wide the "vision cone" is
 
     private bool wasHighlighted = false;
+    
+    private Coroutine hintCoroutine;
 
     protected override void Awake()
     {
@@ -27,8 +31,9 @@ public class T1_AssessSpill : AbstractTask
     {
         SetHighlightTarget(spillArea);
         StartCoroutine(CheckLineOfSight());
+        // Show the task description at the start regardless of mode.
         if (feedbackManager != null)
-            feedbackManager.ShowHint(Description);   
+            feedbackManager.ShowHint(Description);
     }
 
     IEnumerator CheckLineOfSight()
@@ -48,6 +53,21 @@ public class T1_AssessSpill : AbstractTask
 
             if (IsTrainingMode)
             {
+                // Start/cancel a hint timer depending on whether the player is looking
+                if (!isLooking && hintCoroutine == null)
+                {
+                    // show hint after delay, but only if still not looking when timer fires
+                    hintCoroutine = StartHintTimer(hintDelay, () => {
+                        if (!IsCompleted && !PlayerLookingAt(spillArea.transform.position))
+                            feedbackManager?.ShowHint(GetHint());
+                    });
+                }
+
+                if (isLooking && hintCoroutine != null)
+                {
+                    CancelHintTimer(ref hintCoroutine);
+                }
+
                 // Turn off highlight when player looks at the spill
                 if (isLooking && wasHighlighted)
                 {
@@ -69,12 +89,15 @@ public class T1_AssessSpill : AbstractTask
 
             if (isLooking)
             {
+                // cancel any pending hint when they look and complete
+                CancelHintTimer(ref hintCoroutine);
                 CompleteTask();
                 yield break;
             }
             yield return null;
         }
     }
+    
 
     bool PlayerLookingAt(Vector3 target)
     {        
@@ -127,6 +150,8 @@ public class T1_AssessSpill : AbstractTask
     {
         SetHighlight(false, false);
         if (IsCompleted) return;
+        // cancel any pending hint
+        CancelHintTimer(ref hintCoroutine);
         if (feedbackManager != null)
             StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
         else
@@ -136,14 +161,15 @@ public class T1_AssessSpill : AbstractTask
 
     public override void ResetTask()
     {
+        // cancel any pending hint
+        CancelHintTimer(ref hintCoroutine);
         base.ResetTask();
     }
-
-    public override string GetHint() => "Look directly at the spill.";
-
     public override void FailTask()
     {
         SetHighlight(false, false);
+        // cancel any pending hint
+        CancelHintTimer(ref hintCoroutine);
         if (feedbackManager != null)
             StartCoroutine(CompleteAfterFeedback(feedbackManager, failMessage, 3f, false));
         else

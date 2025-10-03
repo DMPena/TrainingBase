@@ -8,7 +8,8 @@ public class T2_PlaceCautionSign : AbstractTask
 {
     public override string TaskID => "T2_PlaceCautionSign";
     public override string TaskName => "PlaceCautionSign";
-    public override string Description => "Find and grab the Caution Sign.";
+    public override string Description => "Locate and pick up the yellow caution sign so you can position it near the spill.";
+    public override string GetHint() => "The caution sign should be nearby on the floor or shelf. Move closer, look directly at it and use the grab action on your controller to pick it up.";
     public override bool IsOptional => false;
 
     [SerializeField]
@@ -17,6 +18,9 @@ public class T2_PlaceCautionSign : AbstractTask
     [SerializeField]
     public GameObject cautionSign;
 
+    private Coroutine hintCoroutine;
+    private bool isGrabbed = false;
+
     [SerializeField]
     private Vector3 locationCorrectPlacement;
 
@@ -24,7 +28,6 @@ public class T2_PlaceCautionSign : AbstractTask
 
     [SerializeField] private UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable grabInteractable;
 
-    public override string GetHint() => "Try looking at the object directly.";
 
     protected override void Awake()
     {
@@ -36,8 +39,19 @@ public class T2_PlaceCautionSign : AbstractTask
     {
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(cautionSign);
-        if (IsTrainingMode) SetHighlight(true, false);
-        feedbackManager?.ShowHint("Grab the caution sign.");
+        feedbackManager?.ShowHint(Description);
+        if (IsTrainingMode)
+        {
+            SetHighlight(true, false);
+            // In training mode, show the hint after a delay to guide the user if they don't act.
+            if (feedbackManager != null && hintCoroutine == null)
+            {
+                hintCoroutine = StartHintTimer(hintDelay, () => {
+                    if (!IsCompleted && !isGrabbed)
+                        feedbackManager?.ShowHint(GetHint());
+                });
+            }
+        }
 
         // Find XRGrabInteractable and enable it if needed
         grabInteractable = cautionSign.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>();
@@ -57,6 +71,9 @@ public class T2_PlaceCautionSign : AbstractTask
     {
         SetHighlight(false, false);
         feedbackManager?.ShowHint("Place the sign in the marked area.");
+    // cancel any pending hint when the user grabs the sign
+    CancelHintTimer(ref hintCoroutine);
+        isGrabbed = true;
         ShowVisualCue(visualCueTargetTransform, null, visualCueStartSize);
         if (grabInteractable != null)
             grabInteractable.selectEntered.RemoveListener(OnSignGrabbed);
@@ -80,8 +97,16 @@ public class T2_PlaceCautionSign : AbstractTask
 
                 feedbackManager?.ShowHint("Try again: Place the sign closer to the marked area.");
                 SetHighlight(true, false);
+                // restart the grab listener and hint timer to guide the user again
                 if (grabInteractable != null)
-                grabInteractable.selectEntered.AddListener(OnSignGrabbed);
+                    grabInteractable.selectEntered.AddListener(OnSignGrabbed);
+                // restart hint timer if available
+                CancelHintTimer(ref hintCoroutine);
+                if (feedbackManager != null)
+                    hintCoroutine = StartHintTimer(hintDelay, () => {
+                        if (!IsCompleted && !isGrabbed)
+                            feedbackManager?.ShowHint(GetHint());
+                    });
                 // Optionally, reset sign position here
             }
             else
@@ -90,6 +115,8 @@ public class T2_PlaceCautionSign : AbstractTask
             }
         }
     }
+
+    
 
     public void SetHoveringCorrectPlaceTrue()
     {
@@ -104,6 +131,8 @@ public class T2_PlaceCautionSign : AbstractTask
     public override void CompleteTask()
     {
         if (IsCompleted) return;
+    // cancel any pending hint as we complete
+    CancelHintTimer(ref hintCoroutine);
         if (feedbackManager != null)
         {
             StartCoroutine(CompleteAfterFeedback(feedbackManager, successMessage, 3f, true));
@@ -115,6 +144,8 @@ public class T2_PlaceCautionSign : AbstractTask
 
     public override void ResetTask()
     {
+    // cancel any pending hint when resetting
+        CancelHintTimer(ref hintCoroutine);
         base.ResetTask();
     }
 
@@ -128,6 +159,4 @@ public class T2_PlaceCautionSign : AbstractTask
         else
             base.FailTask();
     }
-
-
 }
