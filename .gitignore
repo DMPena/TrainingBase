@@ -126,4 +126,5 @@ yarn.lock
 
 # Ignore XR Interaction Toolkit sample assets (reinstallable via Package Manager)
 /Assets/Samples/XR Interaction Toolkit/**
-
+Packages/com.coplaydev.unity-mcp/
+Assets/Samples/XR Hands/
