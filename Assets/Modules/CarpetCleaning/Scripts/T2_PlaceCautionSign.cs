@@ -37,6 +37,7 @@ public class T2_PlaceCautionSign : AbstractTask
     }
     public override void StartTask()
     {
+        base.StartTask();
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(cautionSign);
         feedbackManager?.ShowHint(Description);
@@ -47,7 +48,7 @@ public class T2_PlaceCautionSign : AbstractTask
             if (feedbackManager != null && hintCoroutine == null)
             {
                 hintCoroutine = StartHintTimer(hintDelay, () => {
-                    if (!IsCompleted && !isGrabbed)
+                    if (State == TaskState.Running && !isGrabbed)
                         feedbackManager?.ShowHint(GetHint());
                 });
             }
@@ -104,7 +105,7 @@ public class T2_PlaceCautionSign : AbstractTask
                 CancelHintTimer(ref hintCoroutine);
                 if (feedbackManager != null)
                     hintCoroutine = StartHintTimer(hintDelay, () => {
-                        if (!IsCompleted && !isGrabbed)
+                        if (State == TaskState.Running && !isGrabbed)
                             feedbackManager?.ShowHint(GetHint());
                     });
                 // Optionally, reset sign position here

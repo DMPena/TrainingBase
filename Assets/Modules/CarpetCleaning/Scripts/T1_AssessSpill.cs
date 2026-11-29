@@ -29,6 +29,7 @@ public class T1_AssessSpill : AbstractTask
 
     public override void StartTask()
     {
+        base.StartTask();
         SetHighlightTarget(spillArea);
         StartCoroutine(CheckLineOfSight());
         // Show the task description at the start regardless of mode.
@@ -47,7 +48,7 @@ public class T1_AssessSpill : AbstractTask
             wasHighlighted = true;
         }
 
-        while (!IsCompleted)
+        while (State == TaskState.Running)
         {
             bool isLooking = PlayerLookingAt(spillArea.transform.position);
 
@@ -58,7 +59,7 @@ public class T1_AssessSpill : AbstractTask
                 {
                     // show hint after delay, but only if still not looking when timer fires
                     hintCoroutine = StartHintTimer(hintDelay, () => {
-                        if (!IsCompleted && !PlayerLookingAt(spillArea.transform.position))
+                        if (State == TaskState.Running && !PlayerLookingAt(spillArea.transform.position))
                             feedbackManager?.ShowHint(GetHint());
                     });
                 }

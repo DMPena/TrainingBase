@@ -36,6 +36,7 @@ public class T3_MopSpill : AbstractTask
 
     public override void StartTask()
     {
+        base.StartTask();
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(mop);
         if (IsTrainingMode) SetHighlight(true, false);
@@ -51,7 +52,7 @@ public class T3_MopSpill : AbstractTask
         if (IsTrainingMode && hintCoroutine == null)
         {
             hintCoroutine = StartHintTimer(hintDelay, () => {
-                if (!IsCompleted && !mopGrabbed)
+                if (State == TaskState.Running && !mopGrabbed)
                     feedbackManager?.ShowHint(GetHint());
             });
         }
@@ -133,7 +134,7 @@ public class T3_MopSpill : AbstractTask
     // Coroutine for periodic hints
     private IEnumerator PeriodicHintCoroutine()
     {
-        while (!cleaningCompleted)
+        while (State == TaskState.Running && !cleaningCompleted)
         {
             yield return new WaitForSeconds(15f);
             if (cleaningCompleted) yield break;

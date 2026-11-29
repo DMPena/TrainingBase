@@ -36,6 +36,7 @@ public class T4_DisposeWater : AbstractTask
 
     public override void StartTask()
     {
+        base.StartTask();
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(bucket); // bucket dwell part must be split and only that Highlight 
         if (IsTrainingMode) SetHighlight(true, false);
@@ -49,7 +50,7 @@ public class T4_DisposeWater : AbstractTask
             // do not start multiple timers
             if (hintCoroutine == null)
                 hintCoroutine = StartHintTimer(hintDelay, () => {
-                    if (!IsCompleted && !isHoveringCorrectPlace)
+                    if (State == TaskState.Running && !isHoveringCorrectPlace)
                         feedbackManager?.ShowHint(GetHint());
                 });
         }

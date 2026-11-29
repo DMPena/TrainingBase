@@ -32,6 +32,7 @@ public class T2_2_PlaceBucket : AbstractTask
 
     public override void StartTask()
     {
+        base.StartTask();
         Debug.Log($"[Task] {TaskName} started");
         SetHighlightTarget(bucket);
         feedbackManager?.ShowHint(Description);
@@ -41,7 +42,7 @@ public class T2_2_PlaceBucket : AbstractTask
             if (feedbackManager != null && hintCoroutine == null)
             {
                 hintCoroutine = StartHintTimer(hintDelay, () => {
-                    if (!IsCompleted && !isGrabbed)
+                    if (State == TaskState.Running && !isGrabbed)
                         feedbackManager?.ShowHint(GetHint());
                 });
             }
@@ -100,7 +101,7 @@ public class T2_2_PlaceBucket : AbstractTask
                 CancelHintTimer(ref hintCoroutine);
                 if (feedbackManager != null)
                     hintCoroutine = StartHintTimer(hintDelay, () => {
-                        if (!IsCompleted && !isGrabbed)
+                        if (State == TaskState.Running && !isGrabbed)
                             feedbackManager?.ShowHint(GetHint());
                     });
             }

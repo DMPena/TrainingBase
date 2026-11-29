@@ -81,7 +81,7 @@ public class T0_GrabCorrectTools : AbstractTask
         // Initial gentle hint shown in StartTask
         float elapsed = 0f;
 
-        while (!IsCompleted)
+        while (State == TaskState.Running)
         {
             CheckCollectedItems();
 

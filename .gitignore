@@ -66,7 +66,7 @@ sysinfo.txt
 crashlytics-build.properties
 
 # Packed Addressables
-/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+/[Aa]ssedbts/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
@@ -128,3 +128,4 @@ yarn.lock
 /Assets/Samples/XR Interaction Toolkit/**
 Packages/com.coplaydev.unity-mcp/
 Assets/Samples/XR Hands/
+!Packages/vr-training-core/
